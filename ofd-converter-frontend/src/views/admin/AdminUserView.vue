@@ -91,6 +91,7 @@ import {
   enableAdminUserApi,
   listAdminUsersApi,
 } from "../../api/admin";
+import { confirmAction } from "../../utils/confirm";
 import { formatDateTime } from "../../utils/format";
 
 const users = ref([]);
@@ -100,6 +101,7 @@ const filters = reactive({
 });
 
 const loadUsers = async () => {
+  // 用户管理页只做查询条件透传，避免前端和后端各自维护一套筛选规则。
   const res = await listAdminUsersApi({
     pageNum: 1,
     pageSize: 50,
@@ -110,11 +112,12 @@ const loadUsers = async () => {
 };
 
 const disableUser = async (id) => {
-  const confirmed = window.confirm("确认禁用该用户吗？");
+  const confirmed = confirmAction("确认禁用该用户吗？");
   if (!confirmed) {
     return;
   }
 
+  // 状态变更完成后重新拉列表，避免直接在前端手改行状态导致和后端不一致。
   const res = await disableAdminUserApi(id);
   if (res.code === 200) {
     loadUsers();

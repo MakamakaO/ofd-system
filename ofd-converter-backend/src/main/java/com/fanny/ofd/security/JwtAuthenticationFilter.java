@@ -30,6 +30,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     String bearerToken = request.getHeader("Authorization");
     String token = null;
 
+    // 统一只识别标准 Bearer Token，避免把其他自定义头误当成登录凭证。
     if (bearerToken != null && bearerToken.startsWith("Bearer ")) {
       token = bearerToken.substring(7);
     }
@@ -37,6 +38,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     if (token != null && jwtTokenProvider.validateToken(token)
         && SecurityContextHolder.getContext().getAuthentication() == null) {
 
+      // 解析出用户名后，仍然回到 UserDetailsService 重新加载一次用户信息，确保权限来源统一。
       String username = jwtTokenProvider.getUsernameFromToken(token);
       UserDetails userDetails = customUserDetailsService.loadUserByUsername(username);
 
@@ -51,6 +53,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
           new WebAuthenticationDetailsSource().buildDetails(request)
       );
 
+      // 成功写入 SecurityContext 后，后续 Controller / Service 就可以直接拿当前登录用户。
       SecurityContextHolder.getContext().setAuthentication(authenticationToken);
     }
 

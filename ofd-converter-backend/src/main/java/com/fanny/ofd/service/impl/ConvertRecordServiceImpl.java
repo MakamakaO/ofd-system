@@ -1,6 +1,7 @@
 package com.fanny.ofd.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fanny.ofd.common.exception.BusinessException;
@@ -70,6 +71,7 @@ public class ConvertRecordServiceImpl implements ConvertRecordService {
           ConvertRecordVO vo = new ConvertRecordVO();
           BeanUtils.copyProperties(item, vo);
 
+          // 历史记录表本身不直接存 resultFileId，这里运行时补出来，供前端决定是否展示下载按钮。
           ConvertTask task = convertTaskMapper.selectById(item.getTaskId());
           if (task != null) {
             vo.setResultFileId(task.getResultFileId());
@@ -96,10 +98,17 @@ public class ConvertRecordServiceImpl implements ConvertRecordService {
 
     ConvertTask task = convertTaskMapper.selectById(record.getTaskId());
     if (task != null && task.getResultFileId() != null) {
+      // 历史记录删除时，需要联动删掉对应结果文件，但任务本身仍然保留，便于后续审计和排查。
       deleteResultFileIfExists(task.getResultFileId());
 
-      task.setResultFileId(null);
-      convertTaskMapper.updateById(task);
+      // MyBatis-Plus 默认更新策略下，updateById 可能忽略 null 字段，
+      // 这里显式 set 为 null，确保任务和结果文件的关联被真正清空。
+      convertTaskMapper.update(
+          null,
+          new LambdaUpdateWrapper<ConvertTask>()
+              .eq(ConvertTask::getId, task.getId())
+              .set(ConvertTask::getResultFileId, null)
+      );
     }
 
     convertRecordMapper.deleteById(id);
@@ -117,11 +126,13 @@ public class ConvertRecordServiceImpl implements ConvertRecordService {
       throw new BusinessException("删除结果文件失败：" + e.getMessage());
     }
 
+    // 只有对象存储删除成功后，才删除数据库记录，避免 file_info 和 R2 状态不一致。
     fileInfoMapper.deleteById(resultFileId);
   }
 
   @Override
   public void increaseDownloadCountByTaskId(Long taskId) {
+    // 一条任务理论上只对应一条当前历史记录，这里取第一条即可。
     ConvertRecord record = convertRecordMapper.selectOne(
         new LambdaQueryWrapper<ConvertRecord>()
             .eq(ConvertRecord::getTaskId, taskId)

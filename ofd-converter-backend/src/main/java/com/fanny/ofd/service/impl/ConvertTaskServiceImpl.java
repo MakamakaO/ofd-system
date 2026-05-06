@@ -10,17 +10,18 @@ import com.fanny.ofd.dto.task.SubmitConvertTaskDTO;
 import com.fanny.ofd.entity.ConvertTask;
 import com.fanny.ofd.entity.FileInfo;
 import com.fanny.ofd.mapper.ConvertTaskMapper;
+import com.fanny.ofd.service.ConvertCapabilityService;
 import com.fanny.ofd.service.ConvertTaskService;
 import com.fanny.ofd.service.FileService;
 import com.fanny.ofd.task.ConvertTaskExecutor;
 import com.fanny.ofd.task.ConvertTaskQueueService;
+import com.fanny.ofd.util.TaskNoGenerator;
 import com.fanny.ofd.vo.task.ConvertTaskVO;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -38,6 +39,12 @@ public class ConvertTaskServiceImpl implements ConvertTaskService {
   @Resource
   private ConvertTaskExecutor convertTaskExecutor;
 
+  @Resource
+  private ConvertCapabilityService convertCapabilityService;
+
+  @Resource
+  private TaskNoGenerator taskNoGenerator;
+
   @Override
   public Long submitTask(SubmitConvertTaskDTO dto, Long userId) {
     FileInfo sourceFile = fileService.getById(dto.getSourceFileId());
@@ -49,10 +56,11 @@ public class ConvertTaskServiceImpl implements ConvertTaskService {
       throw new BusinessException(403, "无权操作该文件");
     }
 
-    validateConvertPair(sourceFile.getFileExt(), dto.getTargetFormat());
+    // 提交前先做一次格式对校验，避免把不支持的任务推进异步执行链路。
+    convertCapabilityService.validate(sourceFile.getFileExt(), dto.getTargetFormat());
 
     ConvertTask task = new ConvertTask();
-    task.setTaskNo(generateTaskNo());
+    task.setTaskNo(taskNoGenerator.generate());
     task.setUserId(userId);
     task.setSourceFileId(dto.getSourceFileId());
     task.setSourceFormat(sourceFile.getFileExt());
@@ -64,9 +72,7 @@ public class ConvertTaskServiceImpl implements ConvertTaskService {
 
     convertTaskMapper.insert(task);
 
-    convertTaskQueueService.enqueue(task.getId());
-    convertTaskQueueService.setStatus(task.getId(), TaskStatusConstant.WAITING);
-    convertTaskQueueService.setProgress(task.getId(), 0);
+    convertTaskQueueService.markWaiting(task.getId());
 
     convertTaskExecutor.execute(task.getId());
 
@@ -101,10 +107,11 @@ public class ConvertTaskServiceImpl implements ConvertTaskService {
       throw new BusinessException("源文件已过期，无法重试");
     }
 
-    validateConvertPair(sourceFile.getFileExt(), oldTask.getTargetFormat());
+    // 重试时重新校验源文件和目标格式，防止历史任务与当前能力集不一致。
+    convertCapabilityService.validate(sourceFile.getFileExt(), oldTask.getTargetFormat());
 
     ConvertTask newTask = new ConvertTask();
-    newTask.setTaskNo(generateTaskNo());
+    newTask.setTaskNo(taskNoGenerator.generate());
     newTask.setUserId(userId);
     newTask.setSourceFileId(sourceFile.getId());
     newTask.setSourceFormat(sourceFile.getFileExt());
@@ -116,9 +123,7 @@ public class ConvertTaskServiceImpl implements ConvertTaskService {
 
     convertTaskMapper.insert(newTask);
 
-    convertTaskQueueService.enqueue(newTask.getId());
-    convertTaskQueueService.setStatus(newTask.getId(), TaskStatusConstant.WAITING);
-    convertTaskQueueService.setProgress(newTask.getId(), 0);
+    convertTaskQueueService.markWaiting(newTask.getId());
 
     convertTaskExecutor.execute(newTask.getId());
 
@@ -201,28 +206,4 @@ public class ConvertTaskServiceImpl implements ConvertTaskService {
   public void updateById(ConvertTask task) {
     convertTaskMapper.updateById(task);
   }
-
-  private String generateTaskNo() {
-    return "TASK-" + System.currentTimeMillis() + "-" + UUID.randomUUID().toString().substring(0, 8);
-  }
-
-  private void validateConvertPair(String sourceFormat, String targetFormat) {
-    String source = sourceFormat == null ? "" : sourceFormat.toLowerCase();
-    String target = targetFormat == null ? "" : targetFormat.toLowerCase();
-
-    boolean supported =
-        ("ofd".equals(source) && "pdf".equals(target))
-            || ("ofd".equals(source) && "png".equals(target))
-            || ("ofd".equals(source) && "jpg".equals(target))
-            || ("ofd".equals(source) && "txt".equals(target))
-            || ("pdf".equals(source) && "ofd".equals(target))
-            || ("pdf".equals(source) && "png".equals(target))
-            || ("pdf".equals(source) && "jpg".equals(target))
-            || ("pdf".equals(source) && "txt".equals(target));
-
-    if (!supported) {
-      throw new BusinessException("当前暂不支持该转换类型：" + source + " -> " + target);
-    }
-  }
-
 }

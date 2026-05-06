@@ -24,6 +24,7 @@ public class JwtTokenProvider {
 
   @PostConstruct
   public void init() {
+    // JJWT 需要足够长度的密钥字节，这里把配置里的明文 secret 统一转换成可用的 HMAC key。
     byte[] keyBytes = Decoders.BASE64.decode(
         java.util.Base64.getEncoder().encodeToString(secret.getBytes())
     );
@@ -35,6 +36,7 @@ public class JwtTokenProvider {
     Date now = new Date();
     Date expireDate = new Date(now.getTime() + expiration);
 
+    // token 内除了用户名，还写入 userId 和 role，便于前后端都能快速识别当前身份。
     return Jwts.builder()
         .subject(userDetails.getUsername())
         .claim("userId", userDetails.getUserId())
@@ -66,6 +68,7 @@ public class JwtTokenProvider {
           .parseSignedClaims(token);
       return true;
     } catch (JwtException | IllegalArgumentException e) {
+      // 非法、篡改、过期等情况统一返回 false，由调用方决定清理会话或拒绝访问。
       return false;
     }
   }

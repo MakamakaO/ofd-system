@@ -38,6 +38,7 @@ public class PdfToOfdConvertHandler implements ConvertHandler {
     Path ofdPath = null;
 
     try {
+      // PDF -> OFD 仍然需要经过本地临时文件，因为 OFDRW 的转换器以文件路径为主要输入输出。
       workDir = Files.createDirectories(Path.of(tempDir, String.valueOf(taskId)));
       sourcePath = workDir.resolve("source.pdf");
       ofdPath = workDir.resolve("result.ofd");
@@ -60,6 +61,7 @@ public class PdfToOfdConvertHandler implements ConvertHandler {
   }
 
   private void convertPdfToOfd(Path sourcePath, Path ofdPath) throws Exception {
+    // 这里直接调用 OFDRW 提供的 PDFConverter，把 PDF 渲染结果写入目标 OFD 文件。
     try (PDFConverter converter = new PDFConverter(ofdPath)) {
       converter.convert(sourcePath);
     }

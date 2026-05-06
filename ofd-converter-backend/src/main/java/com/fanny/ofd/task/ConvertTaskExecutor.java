@@ -54,6 +54,7 @@ public class ConvertTaskExecutor {
 
   @Async("taskExecutor")
   public void execute(Long taskId) {
+    // 任务提交后立刻异步执行，避免接口线程被真实文件转换阻塞。
     ConvertTask task = convertTaskMapper.selectById(taskId);
     if (task == null) {
       return;
@@ -83,14 +84,14 @@ public class ConvertTaskExecutor {
       convertTaskMapper.updateById(task);
       convertTaskQueueService.setProgress(taskId, 40);
 
-      // 1. 执行文档转换
+      // 真正的格式转换放到独立线程池里执行，并附带超时保护，防止第三方库卡死整个任务线程。
       byte[] resultBytes = convertWithTimeout(sourceFile, task.getTargetFormat(), task.getId());
 
       task.setProgress(80);
       convertTaskMapper.updateById(task);
       convertTaskQueueService.setProgress(taskId, 80);
 
-      // 2. 构造结果文件名
+      // 结果文件统一重新生成 storedName / objectKey，避免直接复用源文件路径。
       String resultStoredName = FileUtil.generateStoredFileName(
           "result." + task.getTargetFormat()
       );
@@ -100,7 +101,7 @@ public class ConvertTaskExecutor {
           resultStoredName
       );
 
-      // 3. 上传结果文件到 R2
+      // 先把转换结果上传到 R2，后面数据库里只保存可回溯的文件元数据。
       String resultMimeType = resolveResultMimeType(task.getTargetFormat());
       String resultFileUrl = r2StorageService.uploadBytes(
           resultBytes,
@@ -112,7 +113,7 @@ public class ConvertTaskExecutor {
       convertTaskMapper.updateById(task);
       convertTaskQueueService.setProgress(taskId, 90);
 
-      // 4. 写 file_info 结果文件记录
+      // 成功上传后再写结果文件记录，这样 file_info 和真实对象存储保持一致。
       FileInfo resultFile = fileService.createResultFile(
           task.getUserId(),
           "result." + task.getTargetFormat(),
@@ -124,7 +125,7 @@ public class ConvertTaskExecutor {
           resultMimeType
       );
 
-      // 5. 先写转换记录
+      // 历史记录面向用户查询，任务表面向执行状态，两者分开保存。
       ConvertRecord record = new ConvertRecord();
       record.setUserId(task.getUserId());
       record.setTaskId(task.getId());
@@ -136,7 +137,7 @@ public class ConvertTaskExecutor {
       record.setDownloadCount(0);
       convertRecordService.save(record);
 
-      // 6. 最后更新任务结果文件ID和成功状态
+      // 最后一步才把任务标记为成功，避免前面任何一步失败时出现“任务成功但结果文件不存在”的脏状态。
       task.setResultFileId(resultFile.getId());
       task.setStatus(TaskStatusConstant.SUCCESS);
       task.setProgress(100);
@@ -145,8 +146,9 @@ public class ConvertTaskExecutor {
 
       convertTaskQueueService.setStatus(taskId, TaskStatusConstant.SUCCESS);
       convertTaskQueueService.setProgress(taskId, 100);
-      // 失败分支把进度同步清掉，成功分支保持100%，让前端看到完整的进度
+      // 失败分支把进度同步清掉，成功分支保持 100%，让前端能拿到最终一致状态。
     } catch (Exception e) {
+      // 如果结果文件已经上传但后续数据库写入失败，需要主动回滚 R2 对象，避免留下孤儿文件。
       if (resultObjectKey != null) {
         try {
           r2StorageService.deleteFile(resultObjectKey);
@@ -174,6 +176,7 @@ public class ConvertTaskExecutor {
     try {
       return future.get(convertTimeoutSeconds, TimeUnit.SECONDS);
     } catch (TimeoutException e) {
+      // 超时后直接中断 future，并把任务交给上层按失败处理。
       future.cancel(true);
       throw new RuntimeException("文档转换超过 " + convertTimeoutSeconds + " 秒未完成，已自动标记为失败");
     } catch (ExecutionException e) {
@@ -187,6 +190,7 @@ public class ConvertTaskExecutor {
 
   private String resolveResultMimeType(String targetFormat) {
     String format = targetFormat == null ? "" : targetFormat.toLowerCase();
+    // 结果文件的 mimeType 会影响下载响应头和前端识别，所以这里统一按目标格式归一化。
     return switch (format) {
       case "pdf" -> "application/pdf";
       case "ofd" -> "application/ofd";

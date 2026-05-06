@@ -53,6 +53,7 @@ public class FileServiceImpl implements FileService {
       throw new BusinessException("上传文件不能为空");
     }
 
+    // 上传时同时生成一个对用户透明的 storedName，避免直接把原文件名作为对象存储路径。
     String originalName = file.getOriginalFilename();
     String storedName = FileUtil.generateStoredFileName(originalName);
     String fileExt = FileUtil.getExtension(originalName);
@@ -60,6 +61,7 @@ public class FileServiceImpl implements FileService {
 
     String fileUrl = r2StorageService.uploadFile(file, objectKey);
 
+    // file_info 既保存业务归属信息，也保存对象存储定位信息，后续下载/转换都会依赖这里。
     FileInfo fileInfo = new FileInfo();
     fileInfo.setUserId(userId);
     fileInfo.setOriginalName(originalName);
@@ -128,6 +130,7 @@ public class FileServiceImpl implements FileService {
     }
 
     if (FileCategoryConstant.SOURCE.equals(fileInfo.getFileCategory())) {
+      // 源文件一旦被执行中的任务引用，就不能删，否则任务链路会在下载源文件时断掉。
       ConvertTask runningTask = convertTaskMapper.selectOne(
           new LambdaQueryWrapper<ConvertTask>()
               .eq(ConvertTask::getSourceFileId, fileId)
@@ -141,6 +144,7 @@ public class FileServiceImpl implements FileService {
     }
 
     if (FileCategoryConstant.RESULT.equals(fileInfo.getFileCategory())) {
+      // 结果文件如果已经挂到任务记录上，删除会破坏历史可追溯性，这里强制走“删历史联动删结果”的业务入口。
       ConvertTask relatedTask = convertTaskMapper.selectOne(
           new LambdaQueryWrapper<ConvertTask>()
               .eq(ConvertTask::getResultFileId, fileId)
@@ -171,6 +175,7 @@ public class FileServiceImpl implements FileService {
       String fileExt,
       String mimeType) {
 
+    // 结果文件和源文件共用一张表，只通过 fileCategory 区分用途，方便统一做过期清理。
     FileInfo fileInfo = new FileInfo();
     fileInfo.setUserId(userId);
     fileInfo.setOriginalName(originalName);
@@ -201,6 +206,7 @@ public class FileServiceImpl implements FileService {
       throw new BusinessException(403, "无权下载该文件");
     }
 
+    // 只有结果文件下载才会计入历史记录下载次数，源文件下载不计入转换统计。
     increaseDownloadCountIfNeeded(fileInfo);
 
     return r2StorageService.downloadFile(fileInfo.getObjectKey());
@@ -219,6 +225,7 @@ public class FileServiceImpl implements FileService {
       return;
     }
 
+    // 下载次数统计挂在 convert_record 上，所以这里需要先通过 resultFileId 反查对应任务。
     ConvertTask task = convertTaskMapper.selectOne(
         new LambdaQueryWrapper<ConvertTask>()
             .eq(ConvertTask::getResultFileId, fileInfo.getId())

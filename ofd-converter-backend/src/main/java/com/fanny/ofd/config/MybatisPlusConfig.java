@@ -6,6 +6,11 @@ import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerIntercept
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * MyBatis-Plus 配置。
+ *
+ * <p>当前主要开启分页插件，供前后台分页接口统一复用。
+ */
 @Configuration
 public class MybatisPlusConfig {
 

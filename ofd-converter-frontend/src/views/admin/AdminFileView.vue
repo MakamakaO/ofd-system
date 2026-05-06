@@ -89,6 +89,7 @@
 <script setup>
 import { onMounted, reactive, ref } from "vue";
 import { deleteAdminFileApi, listAdminFilesApi } from "../../api/admin";
+import { confirmAction } from "../../utils/confirm";
 import { formatDateTime, formatFileSize } from "../../utils/format";
 
 const files = ref([]);
@@ -99,6 +100,7 @@ const filters = reactive({
 });
 
 const loadFiles = async () => {
+  // 管理端的用户 ID 筛选允许为空，空值时不向后端传该条件。
   const res = await listAdminFilesApi({
     pageNum: 1,
     pageSize: 50,
@@ -111,11 +113,12 @@ const loadFiles = async () => {
 };
 
 const deleteFile = async (id) => {
-  const confirmed = window.confirm("确认删除该文件吗？");
+  const confirmed = confirmAction("确认删除该文件吗？");
   if (!confirmed) {
     return;
   }
 
+  // 删除后直接刷新列表，保持管理员看到的文件状态与后端一致。
   const res = await deleteAdminFileApi(id);
   if (res.code === 200) {
     loadFiles();

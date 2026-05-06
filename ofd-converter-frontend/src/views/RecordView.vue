@@ -146,16 +146,14 @@ import { useRouter } from "vue-router";
 import { deleteRecordApi, listRecordsApi } from "../api/record";
 import { downloadFileApi } from "../api/file";
 import StatusBadge from "../components/StatusBadge.vue";
+import { confirmAction } from "../utils/confirm";
 import { formatDateTime, formatFileSize } from "../utils/format";
+import { reloadCurrentPage } from "../utils/page";
 
 const router = useRouter();
 const records = ref([]);
 const loading = ref(false);
 const statusOptions = ["SUCCESS", "PROCESSING", "WAITING", "FAILED", "EXPIRED"];
-
-const reloadCurrentPage = () => {
-  window.location.reload();
-};
 
 const filters = reactive({
   convertStatus: "",
@@ -164,6 +162,7 @@ const filters = reactive({
 });
 
 const sourceFormatOptions = computed(() => [
+  // 历史页筛选项直接从当前列表提取，避免前端额外维护一份静态格式枚举。
   ...new Set(records.value.map((item) => item.sourceFormat).filter(Boolean)),
 ]);
 const targetFormatOptions = computed(() => [
@@ -174,6 +173,7 @@ const loadRecords = async () => {
   try {
     loading.value = true;
 
+    // 历史页筛选直接透传给后端，保持和数据库查询条件一一对应。
     const res = await listRecordsApi({
       pageNum: 1,
       pageSize: 50,
@@ -192,6 +192,7 @@ const handleDownload = async (item) => {
   }
 
   try {
+    // 历史页下载的是“结果文件”，因此这里直接使用 resultFileId，而不是历史记录 ID。
     const blob = await downloadFileApi(item.resultFileId);
     const url = window.URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -207,7 +208,7 @@ const handleDownload = async (item) => {
 };
 
 const handleDelete = async (id) => {
-  const confirmed = window.confirm(
+  const confirmed = confirmAction(
     "删除历史记录会同时删除对应结果文件，是否继续？",
   );
   if (!confirmed) {
@@ -221,6 +222,7 @@ const handleDelete = async (id) => {
 };
 
 const openResultFiles = () => {
+  // 这里直接跳文件中心，而不是在历史页里内嵌文件详情，保持页面职责简单。
   router.push("/file");
 };
 

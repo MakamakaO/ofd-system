@@ -93,16 +93,14 @@ import { listFilesApi } from "../api/file";
 import { listRecordsApi } from "../api/record";
 import BaseChart from "../components/BaseChart.vue";
 import { formatFileSize, formatPercentage } from "../utils/format";
+import { reloadCurrentPage } from "../utils/page";
 
 const loading = ref(false);
 const records = ref([]);
 const files = ref([]);
 
-const reloadCurrentPage = () => {
-  window.location.reload();
-};
-
 const statCards = computed(() => {
+  // 首页统计完全由当前用户自己的任务记录和文件记录计算，不依赖单独的统计接口。
   const totalRecords = records.value.length;
   const totalStorage = files.value.reduce(
     (sum, item) => sum + (item.fileSize || 0),
@@ -139,6 +137,7 @@ const statCards = computed(() => {
 });
 
 const formatOption = computed(() => {
+  // 饼图数据直接从文件列表实时聚合，格式越多，图表会自动扩展。
   const counts = files.value.reduce((result, item) => {
     const key = (item.fileExt || "unknown").toUpperCase();
     result[key] = (result[key] || 0) + 1;
@@ -178,6 +177,7 @@ const trendOption = computed(() => {
   const valueMap = {};
   const now = new Date();
 
+  // 先补齐最近 7 天的日期，再把历史记录落进去，保证折线图不会断轴。
   for (let index = 6; index >= 0; index -= 1) {
     const date = new Date(now);
     date.setDate(now.getDate() - index);
@@ -256,6 +256,7 @@ const loadDashboard = async () => {
   try {
     loading.value = true;
 
+    // 文件与历史并行拉取，减少首页等待时间。
     const [fileRes, recordRes] = await Promise.all([
       listFilesApi({
         pageNum: 1,

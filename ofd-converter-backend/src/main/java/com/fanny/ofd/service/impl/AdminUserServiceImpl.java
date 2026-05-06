@@ -30,6 +30,7 @@ public class AdminUserServiceImpl implements AdminUserService {
         .orderByDesc(SysUser::getCreateTime);
 
     if (queryDTO.getKeyword() != null && !queryDTO.getKeyword().isBlank()) {
+      // 关键词同时匹配用户名和昵称，方便后台快速查人。
       wrapper.and(item -> item
           .like(SysUser::getUsername, queryDTO.getKeyword())
           .or()
@@ -71,6 +72,7 @@ public class AdminUserServiceImpl implements AdminUserService {
     }
 
     if (RoleConstant.ADMIN.equals(user.getRole())) {
+      // 当前系统不允许后台把管理员自己禁用掉，避免把整个后台锁死。
       throw new BusinessException("管理员账号不能禁用");
     }
 
@@ -83,6 +85,7 @@ public class AdminUserServiceImpl implements AdminUserService {
       throw new BusinessException("用户不存在");
     }
 
+    // 用户状态只做启用/禁用切换，不删除账号本身。
     user.setStatus(status);
     sysUserMapper.updateById(user);
   }

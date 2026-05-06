@@ -40,6 +40,7 @@ public class AuthServiceImpl implements AuthService {
 
     SysUser user = new SysUser();
     user.setUsername(registerDTO.getUsername());
+    // 密码只保存加密结果，后续登录统一交给 Spring Security 的 PasswordEncoder 校验。
     user.setPassword(passwordEncoder.encode(registerDTO.getPassword()));
     user.setNickname(registerDTO.getNickname());
     user.setEmail(registerDTO.getEmail());
@@ -53,6 +54,7 @@ public class AuthServiceImpl implements AuthService {
 
   @Override
   public LoginVO login(LoginDTO loginDTO) {
+    // 登录认证完全交给 AuthenticationManager，避免在业务层重复拼密码校验逻辑。
     Authentication authentication = authenticationManager.authenticate(
         new UsernamePasswordAuthenticationToken(
             loginDTO.getUsername(),
@@ -65,9 +67,11 @@ public class AuthServiceImpl implements AuthService {
 
     SysUser user = userService.getByUsername(loginDTO.getUsername());
     if (user != null) {
+      // 最后登录时间只作为审计信息使用，不影响 token 的生成与校验。
       user.setLastLoginTime(LocalDateTime.now());
     }
 
+    // 前端拿到 expiresAt 后会同时做 JWT 绝对过期和空闲超时控制。
     return new LoginVO(token, "Bearer", expiresAt);
   }
 }

@@ -198,14 +198,12 @@ import { computed, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import { getAdminDashboardStatsApi } from "../../api/admin";
 import { formatFileSize, formatPercentage } from "../../utils/format";
+import { reloadCurrentPage } from "../../utils/page";
 
 const loading = ref(false);
 const stats = ref({});
 
-const reloadCurrentPage = () => {
-  window.location.reload();
-};
-
+// 后台首页的几个摘要指标大多是由同一份 stats 再次派生出来，避免前端维护多份状态。
 const totalTasks = computed(() => Number(stats.value.totalTaskCount || 0));
 const successTaskCount = computed(() =>
   Number(stats.value.successTaskCount || 0),
@@ -289,6 +287,7 @@ const statCards = computed(() => [
 ]);
 
 const quickActions = [
+  // 快捷入口只做后台最常见的管理跳转，不承担权限判断逻辑。
   {
     short: "用",
     label: "用户管理",
@@ -341,6 +340,7 @@ const summaryMetrics = computed(() => [
 ]);
 
 const systemTone = computed(() => {
+  // 后台首页的“状态判断”是一个纯展示型提示，用成功率区间来给管理员一个直观结论。
   if (successRateValue.value >= 0.9) {
     return {
       label: "运行稳定",
@@ -413,6 +413,7 @@ const actionNotes = computed(() => [
 const loadStats = async () => {
   try {
     loading.value = true;
+    // 后台首页所有展示都依赖同一个统计接口，刷新一次即可同步整页。
     const res = await getAdminDashboardStatsApi();
     stats.value = res.data || {};
   } finally {

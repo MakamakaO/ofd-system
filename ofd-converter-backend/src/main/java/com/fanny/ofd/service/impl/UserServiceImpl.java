@@ -41,6 +41,7 @@ public class UserServiceImpl implements UserService {
       throw new BusinessException("用户不存在");
     }
 
+    // 当前只开放昵称、邮箱、手机号自助修改，用户名和角色仍由后台或注册流程控制。
     user.setNickname(dto.getNickname());
     user.setEmail(dto.getEmail());
     user.setPhone(dto.getPhone());

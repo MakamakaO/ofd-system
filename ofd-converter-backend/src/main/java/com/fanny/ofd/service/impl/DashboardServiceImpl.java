@@ -34,6 +34,7 @@ public class DashboardServiceImpl implements DashboardService {
 
   @Override
   public DashboardStatsVO getUserStats(Long userId) {
+    // 用户统计只看当前账号自己的任务和文件，避免在 service 层混入角色判断。
     List<ConvertTask> tasks = convertTaskMapper.selectList(
         new LambdaQueryWrapper<ConvertTask>()
             .eq(ConvertTask::getUserId, userId)
@@ -49,6 +50,7 @@ public class DashboardServiceImpl implements DashboardService {
 
   @Override
   public DashboardStatsVO getAdminStats() {
+    // 管理员概览直接看全站数据，然后额外补充用户维度统计。
     List<ConvertTask> tasks = convertTaskMapper.selectList(new LambdaQueryWrapper<>());
     List<FileInfo> files = fileInfoMapper.selectList(new LambdaQueryWrapper<>());
     DashboardStatsVO vo = buildStats(tasks, files, true);
@@ -76,6 +78,7 @@ public class DashboardServiceImpl implements DashboardService {
         .filter(item -> TaskStatusConstant.FAILED.equals(item.getStatus()))
         .count();
 
+    // 这里统一返回百分比数值，前端再决定展示成 66.7% 还是图表值。
     double successRate = totalTaskCount == 0
         ? 0D
         : successTaskCount * 100.0 / totalTaskCount;
@@ -96,6 +99,7 @@ public class DashboardServiceImpl implements DashboardService {
     vo.setTrendStats(buildTrendStats(tasks));
 
     if (!admin) {
+      // 普通用户统计不返回全站用户数据，避免同一个 VO 被前端误用。
       vo.setTotalUserCount(null);
       vo.setDisabledUserCount(null);
     }
@@ -104,6 +108,7 @@ public class DashboardServiceImpl implements DashboardService {
   }
 
   private List<FormatStatVO> buildFormatStats(List<FileInfo> files) {
+    // 文件格式分布直接按 fileExt 聚合，供前端饼图展示。
     Map<String, Long> formatMap = files.stream()
         .collect(Collectors.groupingBy(
             item -> item.getFileExt() == null || item.getFileExt().isBlank()
@@ -121,6 +126,7 @@ public class DashboardServiceImpl implements DashboardService {
     Map<String, Long> trendMap = new LinkedHashMap<>();
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM-dd");
 
+    // 先补齐最近 7 天的空日期，保证前端折线图横轴连续。
     for (int i = 6; i >= 0; i--) {
       LocalDate date = LocalDate.now().minusDays(i);
       trendMap.put(date.format(formatter), 0L);
@@ -131,6 +137,7 @@ public class DashboardServiceImpl implements DashboardService {
         continue;
       }
 
+      // 只统计落在最近 7 天窗口内的任务提交量。
       String key = task.getSubmitTime().toLocalDate().format(formatter);
       if (trendMap.containsKey(key)) {
         trendMap.put(key, trendMap.get(key) + 1);

@@ -15,6 +15,7 @@ public class DocumentConvertServiceImpl implements DocumentConvertService {
 
   @Override
   public byte[] convert(FileInfo sourceFile, String targetFormat, Long taskId) {
+    // service 层本身不关心具体转换细节，只把任务交给匹配到的 handler 执行。
     String sourceFormat = sourceFile.getFileExt();
     ConvertHandler handler = documentConvertRouter.getHandler(sourceFormat, targetFormat);
     return handler.convert(sourceFile, targetFormat, taskId);

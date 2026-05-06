@@ -63,6 +63,7 @@ import {
   getFileExpireDaysApi,
   updateFileExpireDaysApi,
 } from "../../api/admin";
+import { confirmAction } from "../../utils/confirm";
 
 const days = ref(30);
 const saving = ref(false);
@@ -73,6 +74,7 @@ const feedback = ref({
 });
 
 const loadConfig = async () => {
+  // 系统配置页初始化时先把后端当前保留策略拉下来，避免直接展示默认值误导管理员。
   const res = await getFileExpireDaysApi();
   days.value = res.data?.days || 30;
 };
@@ -85,6 +87,7 @@ const save = async () => {
       message: "",
     };
 
+    // 保留天数是全局配置，保存后会影响源文件和结果文件的过期时间计算。
     const res = await updateFileExpireDaysApi(days.value);
     if (res.code !== 200) {
       throw new Error(res.message || "保存失败");
@@ -105,7 +108,7 @@ const save = async () => {
 };
 
 const cleanExpiredFiles = async () => {
-  const confirmed = window.confirm("确认立即清理所有过期文件吗？");
+  const confirmed = confirmAction("确认立即清理所有过期文件吗？");
   if (!confirmed) {
     return;
   }
@@ -117,6 +120,7 @@ const cleanExpiredFiles = async () => {
       message: "",
     };
 
+    // 这里是人工触发一次清理动作，用来补充定时任务之外的即时维护能力。
     const res = await cleanExpiredFilesApi();
     if (res.code !== 200) {
       throw new Error(res.message || "清理失败");

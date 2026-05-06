@@ -113,6 +113,7 @@ const filters = reactive({
 });
 
 const loadTasks = async () => {
+  // 后台任务页支持按用户与状态双筛选，空 userId 时同样不传值。
   const res = await listAdminTasksApi({
     pageNum: 1,
     pageSize: 50,
@@ -124,6 +125,7 @@ const loadTasks = async () => {
 };
 
 const retryTask = async (id) => {
+  // 管理员重试本质上也是新建任务，因此成功后只需要重新拉取任务列表。
   const res = await retryAdminTaskApi(id);
   if (res.code === 200) {
     loadTasks();
@@ -131,6 +133,7 @@ const retryTask = async (id) => {
 };
 
 const goDetail = (id) => {
+  // 详情页单独承载失败原因、结果文件等信息，列表页只保留快速入口。
   router.push(`/admin/tasks/${id}`);
 };
 

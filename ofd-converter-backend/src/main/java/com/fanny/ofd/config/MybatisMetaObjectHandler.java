@@ -6,6 +6,11 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+/**
+ * MyBatis-Plus 自动填充处理器。
+ *
+ * <p>统一补齐创建时间、更新时间和逻辑删除默认值，避免在业务代码里重复赋值。
+ */
 @Component
 public class MybatisMetaObjectHandler implements MetaObjectHandler {
 

@@ -194,6 +194,7 @@ import {
   uploadFileApi,
 } from "../api/file";
 import { formatDateTime, formatFileSize } from "../utils/format";
+import { reloadCurrentPage } from "../utils/page";
 
 const categoryTabs = [
   { label: "源文件", value: "SOURCE" },
@@ -206,10 +207,6 @@ const extOptions = ref([]);
 const loading = ref(false);
 const uploading = ref(false);
 const fileInputRef = ref(null);
-
-const reloadCurrentPage = () => {
-  window.location.reload();
-};
 
 const pagination = reactive({
   total: 0,
@@ -234,6 +231,7 @@ const loadFiles = async () => {
   try {
     loading.value = true;
 
+    // 文件中心的筛选条件和后端查询参数保持一一对应，避免前端做额外二次过滤。
     const res = await listFilesApi({
       pageNum: 1,
       pageSize: 50,
@@ -243,6 +241,7 @@ const loadFiles = async () => {
 
     files.value = res.data?.records || [];
     pagination.total = res.data?.total || 0;
+    // 格式筛选项直接取当前返回结果里的 fileExt，能自动适配用户已有文件类型。
     extOptions.value = [
       ...new Set(
         (res.data?.records || []).map((item) => item.fileExt).filter(Boolean),
@@ -254,6 +253,7 @@ const loadFiles = async () => {
 };
 
 const switchCategory = (value) => {
+  // 切换源文件 / 结果文件时重置格式过滤，避免把上一个分类的条件带过来。
   activeCategory.value = value;
   filters.fileExt = "";
   loadFiles();
@@ -280,6 +280,7 @@ const uploadFile = async (file) => {
       throw new Error(res.message || "上传失败");
     }
 
+    // 上传完成后默认切回源文件页签，让用户第一时间看到刚上传的源文件。
     activeCategory.value = "SOURCE";
     feedback.value = {
       type: "success",
@@ -305,6 +306,7 @@ const handleNativeUpload = (event) => {
 };
 
 const handleDrop = (event) => {
+  // 拖拽上传与原生文件选择最终都复用同一个 uploadFile 入口。
   const [file] = event.dataTransfer?.files || [];
   uploadFile(file);
 };

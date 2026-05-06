@@ -6,9 +6,19 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+/**
+ * 跨域配置。
+ *
+ * <p>当前主要允许本地前端开发服务器访问后端接口。
+ */
 @Configuration
 public class CorsConfig {
 
+  /**
+   * 注册全局跨域策略。
+   *
+   * @return Spring Web 使用的跨域配置源
+   */
   @Bean
   public CorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration config = new CorsConfiguration();

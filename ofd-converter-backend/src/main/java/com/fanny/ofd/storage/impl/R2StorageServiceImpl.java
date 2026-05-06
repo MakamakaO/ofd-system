@@ -25,6 +25,7 @@ public class R2StorageServiceImpl implements R2StorageService {
   @Override
   public String uploadFile(MultipartFile file, String objectKey) {
     try {
+      // R2 兼容 S3 API，这里直接复用 AWS S3 SDK 的 PutObjectRequest。
       PutObjectRequest putObjectRequest = PutObjectRequest.builder()
           .bucket(r2Properties.getBucketName())
           .key(objectKey)
@@ -40,6 +41,7 @@ public class R2StorageServiceImpl implements R2StorageService {
 
   @Override
   public String uploadBytes(byte[] bytes, String objectKey, String contentType) {
+    // 转换结果通常已经在内存中是 byte[]，这里避免再落回本地文件后上传。
     PutObjectRequest putObjectRequest = PutObjectRequest.builder()
         .bucket(r2Properties.getBucketName())
         .key(objectKey)
@@ -58,6 +60,7 @@ public class R2StorageServiceImpl implements R2StorageService {
           .key(objectKey)
           .build();
 
+      // 下载时直接一次性读成 byte[]，便于后续交给转换器或下载接口直接返回。
       ResponseBytes<GetObjectResponse> responseBytes = s3Client.getObjectAsBytes(getObjectRequest);
       return responseBytes.asByteArray();
     } catch (Exception e) {
@@ -79,6 +82,7 @@ public class R2StorageServiceImpl implements R2StorageService {
   public String buildFileUrl(String objectKey) {
     String publicUrl = r2Properties.getPublicUrl();
     if (publicUrl == null || publicUrl.isBlank()) {
+      // 没有配置公网域名时，fileUrl 退化保存 objectKey，系统内部仍能正常定位文件。
       return objectKey;
     }
     if (publicUrl.endsWith("/")) {

@@ -84,6 +84,7 @@ public class OfdToImageConvertHandler implements ConvertHandler {
     int totalHeight = 0;
     int maxWidth = 0;
 
+    // 当前实现把多页 OFD 渲染后纵向拼接成一张长图，便于浏览器端直接展示与下载。
     for (int i = 0; i < pageCount; i++) {
       BufferedImage pageImage = imageMaker.makePage(i);
       pages[i] = pageImage;
@@ -96,6 +97,7 @@ public class OfdToImageConvertHandler implements ConvertHandler {
     Graphics2D graphics = merged.createGraphics();
 
     try {
+      // JPG 不支持透明通道，这里统一先铺白底，避免渲染后出现黑底或透明异常。
       graphics.setColor(Color.WHITE);
       graphics.fillRect(0, 0, maxWidth, totalHeight);
 

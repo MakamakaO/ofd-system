@@ -10,16 +10,17 @@ import com.fanny.ofd.entity.ConvertTask;
 import com.fanny.ofd.entity.FileInfo;
 import com.fanny.ofd.mapper.ConvertTaskMapper;
 import com.fanny.ofd.service.AdminTaskService;
+import com.fanny.ofd.service.ConvertCapabilityService;
 import com.fanny.ofd.service.FileService;
 import com.fanny.ofd.task.ConvertTaskExecutor;
 import com.fanny.ofd.task.ConvertTaskQueueService;
+import com.fanny.ofd.util.TaskNoGenerator;
 import com.fanny.ofd.vo.task.ConvertTaskVO;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -36,6 +37,12 @@ public class AdminTaskServiceImpl implements AdminTaskService {
 
   @Resource
   private ConvertTaskExecutor convertTaskExecutor;
+
+  @Resource
+  private ConvertCapabilityService convertCapabilityService;
+
+  @Resource
+  private TaskNoGenerator taskNoGenerator;
 
   @Override
   public IPage<ConvertTaskVO> pageList(AdminTaskQueryDTO queryDTO) {
@@ -59,6 +66,7 @@ public class AdminTaskServiceImpl implements AdminTaskService {
     voPage.setSize(taskPage.getSize());
     voPage.setTotal(taskPage.getTotal());
     voPage.setRecords(
+        // 管理端列表也复用同一个 VO，并在 buildVO 时补上 Redis 中的实时状态覆盖。
         taskPage.getRecords().stream().map(this::buildVO).collect(Collectors.toList())
     );
 
@@ -95,10 +103,11 @@ public class AdminTaskServiceImpl implements AdminTaskService {
       throw new BusinessException("源文件已过期，无法重试");
     }
 
-    validateConvertPair(sourceFile.getFileExt(), oldTask.getTargetFormat());
+    // 管理员重试和用户重试走同一套格式约束，避免后台绕过前台能力边界。
+    convertCapabilityService.validate(sourceFile.getFileExt(), oldTask.getTargetFormat());
 
     ConvertTask newTask = new ConvertTask();
-    newTask.setTaskNo(generateTaskNo());
+    newTask.setTaskNo(taskNoGenerator.generate());
     newTask.setUserId(oldTask.getUserId());
     newTask.setSourceFileId(sourceFile.getId());
     newTask.setSourceFormat(sourceFile.getFileExt());
@@ -110,9 +119,7 @@ public class AdminTaskServiceImpl implements AdminTaskService {
 
     convertTaskMapper.insert(newTask);
 
-    convertTaskQueueService.enqueue(newTask.getId());
-    convertTaskQueueService.setStatus(newTask.getId(), TaskStatusConstant.WAITING);
-    convertTaskQueueService.setProgress(newTask.getId(), 0);
+    convertTaskQueueService.markWaiting(newTask.getId());
 
     convertTaskExecutor.execute(newTask.getId());
 
@@ -123,6 +130,7 @@ public class AdminTaskServiceImpl implements AdminTaskService {
     ConvertTaskVO vo = new ConvertTaskVO();
     BeanUtils.copyProperties(task, vo);
 
+    // 数据库里的任务状态是最终一致状态，Redis 里的状态更接近实时进度，这里优先用 Redis 覆盖展示。
     String redisStatus = convertTaskQueueService.getStatus(task.getId());
     String redisProgress = convertTaskQueueService.getProgress(task.getId());
 
@@ -134,28 +142,5 @@ public class AdminTaskServiceImpl implements AdminTaskService {
     }
 
     return vo;
-  }
-
-  private void validateConvertPair(String sourceFormat, String targetFormat) {
-    String source = sourceFormat == null ? "" : sourceFormat.toLowerCase();
-    String target = targetFormat == null ? "" : targetFormat.toLowerCase();
-
-    boolean supported =
-        ("ofd".equals(source) && "pdf".equals(target))
-            || ("ofd".equals(source) && "png".equals(target))
-            || ("ofd".equals(source) && "jpg".equals(target))
-            || ("ofd".equals(source) && "txt".equals(target))
-            || ("pdf".equals(source) && "ofd".equals(target))
-            || ("pdf".equals(source) && "png".equals(target))
-            || ("pdf".equals(source) && "jpg".equals(target))
-            || ("pdf".equals(source) && "txt".equals(target));
-
-    if (!supported) {
-      throw new BusinessException("当前暂不支持该转换类型：" + source + " -> " + target);
-    }
-  }
-
-  private String generateTaskNo() {
-    return "TASK-" + System.currentTimeMillis() + "-" + UUID.randomUUID().toString().substring(0, 8);
   }
 }

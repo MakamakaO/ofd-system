@@ -210,6 +210,7 @@ import { listFilesApi } from "../api/file";
 import { listTasksApi, retryTaskApi, submitTaskApi } from "../api/task";
 import StatusBadge from "../components/StatusBadge.vue";
 import { formatDateTime, formatFileSize } from "../utils/format";
+import { reloadCurrentPage } from "../utils/page";
 
 const sourceFiles = ref([]);
 const tasks = ref([]);
@@ -233,10 +234,6 @@ const targetFormats = ref(["pdf"]);
 const statusOptions = ["WAITING", "PROCESSING", "SUCCESS", "FAILED", "EXPIRED"];
 const router = useRouter();
 
-const reloadCurrentPage = () => {
-  window.location.reload();
-};
-
 const feedback = ref({
   type: "",
   message: "",
@@ -249,6 +246,7 @@ const loadSourceFiles = async () => {
     fileCategory: "SOURCE",
   });
 
+  // 转换页只关心源文件列表，结果文件不参与任务创建。
   sourceFiles.value = res.data?.records || [];
   if (!selectedFileId.value && sourceFiles.value.length) {
     selectedFileId.value = sourceFiles.value[0].id;
@@ -258,6 +256,7 @@ const loadSourceFiles = async () => {
 };
 
 const syncTargetFormats = () => {
+  // 目标格式跟随当前选中的源文件动态切换，避免前端展示后端并不支持的组合。
   const currentFile = sourceFiles.value.find(
     (item) => item.id === selectedFileId.value,
   );
@@ -284,6 +283,7 @@ const loadTasks = async () => {
 
   tasks.value = res.data?.records || [];
 
+  // 只要列表里还有等待中/处理中任务，就继续轮询；否则主动停掉轮询，减少无效请求。
   if (hasRunningTasks()) {
     startPolling();
   } else {
@@ -302,6 +302,7 @@ const startPolling = () => {
     return;
   }
 
+  // 任务页只做轻量轮询，不追求实时推送，避免把实现复杂度压到前后端两边。
   pollingTimer = window.setInterval(async () => {
     await loadTasks();
 
@@ -321,6 +322,7 @@ const stopPolling = () => {
 const refreshPage = async () => {
   try {
     loading.value = true;
+    // 初始化和局部刷新都复用这套并行加载，保证源文件区和任务区状态同步。
     await Promise.all([loadSourceFiles(), loadTasks()]);
   } finally {
     loading.value = false;
@@ -357,6 +359,7 @@ const handleSubmit = async () => {
       message: "转换任务已提交，可在历史页查看最终结果",
     };
 
+    // 任务一旦提交成功，先刷新列表，再开启轮询，让用户立刻看到新任务进入队列。
     await loadTasks();
     startPolling();
   } catch (error) {
@@ -386,6 +389,7 @@ const handleRetry = async (id) => {
       message: "重试任务已提交",
     };
 
+    // 重试会创建一条新任务，所以这里仍然走“刷新任务列表 + 继续轮询”的流程。
     await loadTasks();
     startPolling();
   } catch (error) {

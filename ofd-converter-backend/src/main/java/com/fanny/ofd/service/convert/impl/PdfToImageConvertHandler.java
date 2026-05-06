@@ -67,6 +67,7 @@ public class PdfToImageConvertHandler implements ConvertHandler {
     int totalHeight = 0;
     int maxWidth = 0;
 
+    // PDF 和 OFD 的图片导出逻辑保持一致：统一输出一张纵向长图，减少多文件返回的复杂度。
     for (int i = 0; i < pageCount; i++) {
       BufferedImage pageImage = renderer.renderImageWithDPI(i, DEFAULT_DPI, ImageType.RGB);
       pages[i] = pageImage;
@@ -79,6 +80,7 @@ public class PdfToImageConvertHandler implements ConvertHandler {
     Graphics2D graphics = merged.createGraphics();
 
     try {
+      // 不论输出 PNG 还是 JPG，都先用白底初始化画布，避免页面之间出现透明叠加痕迹。
       graphics.setColor(Color.WHITE);
       graphics.fillRect(0, 0, maxWidth, totalHeight);
 

@@ -95,6 +95,7 @@ const router = useRouter();
 const userStore = useUserStore();
 const navOpen = ref(false);
 
+// 用户区与管理区共用一个主布局，只根据当前路由前缀切换导航集。
 const navItems = [
   { label: "概览", to: "/dashboard" },
   { label: "文件", to: "/file" },
@@ -128,6 +129,7 @@ const userInitial = computed(() => userName.value.slice(0, 1).toUpperCase());
 const userRole = computed(() => userStore.userInfo.role || "标准账号");
 
 const isRouteActive = (item) => {
+  // 除了精确命中，也兼容详情页这类“/xxx/:id”子路由高亮。
   if (route.path === item.to) {
     return true;
   }
@@ -150,6 +152,7 @@ const logout = () => {
 };
 
 onMounted(async () => {
+  // 刷新页面后 Pinia 内存态会丢失，这里主动补一次用户信息，保证导航区能正确显示身份。
   if (!userStore.userInfo.username) {
     try {
       await userStore.getUserInfo();

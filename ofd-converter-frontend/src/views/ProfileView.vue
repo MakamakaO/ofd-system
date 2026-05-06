@@ -115,14 +115,12 @@
 import { computed, onMounted, reactive, ref } from "vue";
 import { getProfileApi, updateProfileApi } from "../api/user";
 import { useUserStore } from "../store/user";
+import { reloadCurrentPage } from "../utils/page";
 
 const userStore = useUserStore();
 const loading = ref(false);
 const saving = ref(false);
 
-const reloadCurrentPage = () => {
-  window.location.reload();
-};
 const profile = ref({});
 const feedback = ref({
   type: "",
@@ -140,6 +138,7 @@ const userInitial = computed(() =>
 );
 
 const syncForm = () => {
+  // 表单编辑态和只读展示态分开维护，避免输入中直接污染 profile 原始对象。
   form.nickname = profile.value.nickname || "";
   form.email = profile.value.email || "";
   form.phone = profile.value.phone || "";
@@ -161,6 +160,7 @@ const handleSubmit = async () => {
     saving.value = true;
     feedback.value = { type: "", message: "" };
 
+    // 提交时只上传允许用户修改的字段，用户名和角色保持后端只读。
     const res = await updateProfileApi({
       nickname: form.nickname,
       email: form.email,
@@ -169,6 +169,7 @@ const handleSubmit = async () => {
 
     profile.value = res.data || {};
     syncForm();
+    // 更新成功后同步刷新 Pinia 和 localStorage，确保导航栏里的昵称立即生效。
     userStore.userInfo = res.data || {};
     localStorage.setItem("userInfo", JSON.stringify(res.data || {}));
     feedback.value = {
