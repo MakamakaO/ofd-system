@@ -1,0 +1,90 @@
+<mxfile host="app.diagrams.net" modified="2026-05-08T09:35:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="admin-usecase" name="管理员用例图">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="system" value="OFD文档转换系统（管理员）" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#5B67F1;fillColor=#F8FAFF;fontSize=18;fontStyle=1;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="280" y="40" width="860" height="760" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor" value="管理员" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="90" y="310" width="60" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ucLogin" value="登录后台系统" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="470" y="90" width="180" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucProfile" value="查看/修改个人信息" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="760" y="90" width="190" height="72" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ucAdminDashboard" value="查看后台总览统计" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="390" y="210" width="220" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucUserManage" value="查询用户列表" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="700" y="210" width="170" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucUserToggle" value="启用/禁用普通用户" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="930" y="210" width="190" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ucFileManage" value="查询全站文件" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="390" y="345" width="170" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucDeleteFile" value="删除文件" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="630" y="345" width="140" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucTaskManage" value="查询全站任务" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="840" y="345" width="170" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ucTaskDetail" value="查看任务详情" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="390" y="485" width="170" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucRetryTask" value="重试失败任务" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="630" y="485" width="150" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucConfig" value="查看文件保留策略" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="840" y="485" width="180" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ucUpdateConfig" value="修改文件保留天数" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="410" y="625" width="190" height="82" as="geometry"/>
+        </mxCell>
+        <mxCell id="ucCleanExpired" value="手动清理过期文件" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#7C87FF;fillColor=#EEF1FF;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="680" y="625" width="190" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucLogin"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucProfile"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucAdminDashboard"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucUserManage"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucUserToggle"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucFileManage"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucDeleteFile"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucTaskManage"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucTaskDetail"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucRetryTask"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucConfig"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucUpdateConfig"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;" edge="1" parent="1" source="actor" target="ucCleanExpired"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="inc1" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#7C87FF;fontSize=12;" edge="1" parent="1" source="ucUserManage" target="ucUserToggle">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc2" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#7C87FF;fontSize=12;" edge="1" parent="1" source="ucTaskManage" target="ucTaskDetail">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc3" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#7C87FF;fontSize=12;" edge="1" parent="1" source="ucTaskManage" target="ucRetryTask">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc4" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#7C87FF;fontSize=12;" edge="1" parent="1" source="ucConfig" target="ucUpdateConfig">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inc5" value="&lt;&lt;include&gt;&gt;" style="endArrow=open;dashed=1;html=1;strokeColor=#7C87FF;fontSize=12;" edge="1" parent="1" source="ucConfig" target="ucCleanExpired">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

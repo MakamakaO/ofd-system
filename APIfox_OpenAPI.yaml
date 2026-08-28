@@ -1,0 +1,940 @@
+openapi: 3.0.3
+info:
+  title: OFD 文档转换系统 API
+  version: 1.0.0
+  description: |
+    用于 APIfox 导入的 OpenAPI 文档。
+    当前接口基于本地项目实际 Controller 整理，适合做功能调试与并发测试。
+servers:
+  - url: http://localhost:8080
+    description: 本地开发环境
+tags:
+  - name: Auth
+  - name: User
+  - name: Dashboard
+  - name: File
+  - name: Task
+  - name: Record
+  - name: Admin
+security:
+  - bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: 用户注册
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterDTO'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultVoid'
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: 用户登录
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginDTO'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultLoginVO'
+
+  /user/info:
+    get:
+      tags: [User]
+      summary: 获取当前用户信息
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultUserInfoVO'
+
+  /user/profile:
+    put:
+      tags: [User]
+      summary: 更新当前用户资料
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserProfileDTO'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultUserInfoVO'
+
+  /dashboard/stats:
+    get:
+      tags: [Dashboard]
+      summary: 获取当前用户工作台统计
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultDashboardStatsVO'
+
+  /file/upload:
+    post:
+      tags: [File]
+      summary: 上传文件
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultFileInfoVO'
+
+  /file/list:
+    get:
+      tags: [File]
+      summary: 分页查询当前用户文件
+      parameters:
+        - $ref: '#/components/parameters/pageNum'
+        - $ref: '#/components/parameters/pageSize'
+        - in: query
+          name: fileCategory
+          schema:
+            type: string
+          description: 文件分类，如 SOURCE、RESULT
+        - in: query
+          name: fileExt
+          schema:
+            type: string
+          description: 文件扩展名，如 pdf、ofd、png
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultFileInfoPage'
+
+  /file/{id}:
+    delete:
+      tags: [File]
+      summary: 删除当前用户文件
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultVoid'
+
+  /file/download/{id}:
+    get:
+      tags: [File]
+      summary: 下载文件
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 文件流
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+
+  /task/submit:
+    post:
+      tags: [Task]
+      summary: 提交转换任务
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitConvertTaskDTO'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultString'
+
+  /task/{id}/retry:
+    post:
+      tags: [Task]
+      summary: 重试失败任务
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultString'
+
+  /task/list:
+    get:
+      tags: [Task]
+      summary: 分页查询当前用户任务
+      parameters:
+        - $ref: '#/components/parameters/pageNum'
+        - $ref: '#/components/parameters/pageSize'
+        - in: query
+          name: status
+          schema:
+            type: string
+          description: 任务状态 WAITING、PROCESSING、SUCCESS、FAILED
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultConvertTaskPage'
+
+  /task/{id}:
+    get:
+      tags: [Task]
+      summary: 查询任务详情
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultConvertTaskVO'
+
+  /record/list:
+    get:
+      tags: [Record]
+      summary: 分页查询转换记录
+      parameters:
+        - $ref: '#/components/parameters/pageNum'
+        - $ref: '#/components/parameters/pageSize'
+        - in: query
+          name: convertStatus
+          schema:
+            type: string
+          description: 转换状态 SUCCESS、FAILED
+        - in: query
+          name: sourceFormat
+          schema:
+            type: string
+        - in: query
+          name: targetFormat
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultConvertRecordPage'
+
+  /record/{id}:
+    delete:
+      tags: [Record]
+      summary: 删除转换记录
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultVoid'
+
+  /admin/dashboard/stats:
+    get:
+      tags: [Admin]
+      summary: 获取后台概览统计
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultDashboardStatsVO'
+
+  /admin/users:
+    get:
+      tags: [Admin]
+      summary: 分页查询用户列表
+      parameters:
+        - $ref: '#/components/parameters/pageNum'
+        - $ref: '#/components/parameters/pageSize'
+        - in: query
+          name: keyword
+          schema:
+            type: string
+          description: 用户名或昵称关键词
+        - in: query
+          name: status
+          schema:
+            type: integer
+            format: int32
+          description: 用户状态，1 启用，0 禁用
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultAdminUserPage'
+
+  /admin/users/{id}/enable:
+    put:
+      tags: [Admin]
+      summary: 启用用户
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultVoid'
+
+  /admin/users/{id}/disable:
+    put:
+      tags: [Admin]
+      summary: 禁用用户
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultVoid'
+
+  /admin/files:
+    get:
+      tags: [Admin]
+      summary: 分页查询全站文件
+      parameters:
+        - $ref: '#/components/parameters/pageNum'
+        - $ref: '#/components/parameters/pageSize'
+        - in: query
+          name: userId
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: fileCategory
+          schema:
+            type: string
+        - in: query
+          name: fileExt
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultFileInfoPage'
+
+  /admin/files/{id}:
+    delete:
+      tags: [Admin]
+      summary: 删除文件
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultVoid'
+
+  /admin/tasks:
+    get:
+      tags: [Admin]
+      summary: 分页查询全站任务
+      parameters:
+        - $ref: '#/components/parameters/pageNum'
+        - $ref: '#/components/parameters/pageSize'
+        - in: query
+          name: userId
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: status
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultConvertTaskPage'
+
+  /admin/tasks/{id}:
+    get:
+      tags: [Admin]
+      summary: 查询任务详情
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultConvertTaskVO'
+
+  /admin/tasks/{id}/retry:
+    post:
+      tags: [Admin]
+      summary: 重试失败任务
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultString'
+
+  /admin/config/file-expire-days:
+    get:
+      tags: [Admin]
+      summary: 获取文件保留天数配置
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultFileExpireConfigVO'
+    put:
+      tags: [Admin]
+      summary: 更新文件保留天数配置
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFileExpireDaysDTO'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultVoid'
+
+  /admin/maintenance/clean-expired-files:
+    post:
+      tags: [Admin]
+      summary: 手动清理过期文件
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResultVoid'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    idPath:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+        format: int64
+    pageNum:
+      in: query
+      name: pageNum
+      schema:
+        type: integer
+        format: int32
+        default: 1
+    pageSize:
+      in: query
+      name: pageSize
+      schema:
+        type: integer
+        format: int32
+        default: 10
+  schemas:
+    ResultBase:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: 操作成功
+    ResultVoid:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              nullable: true
+              example: null
+    ResultString:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              type: string
+              example: "2045541520231673858"
+    ResultLoginVO:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/LoginVO'
+    ResultUserInfoVO:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/UserInfoVO'
+    ResultFileInfoVO:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/FileInfoVO'
+    ResultConvertTaskVO:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/ConvertTaskVO'
+    ResultConvertRecordVO:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/ConvertRecordVO'
+    ResultDashboardStatsVO:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/DashboardStatsVO'
+    ResultAdminUserVO:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/AdminUserVO'
+    ResultFileExpireConfigVO:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/FileExpireConfigVO'
+    ResultFileInfoPage:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/FileInfoPage'
+    ResultConvertTaskPage:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/ConvertTaskPage'
+    ResultConvertRecordPage:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/ConvertRecordPage'
+    ResultAdminUserPage:
+      allOf:
+        - $ref: '#/components/schemas/ResultBase'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/AdminUserPage'
+
+    LoginDTO:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          example: admin
+        password:
+          type: string
+          example: admin123456
+    RegisterDTO:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        nickname:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+    UpdateUserProfileDTO:
+      type: object
+      properties:
+        nickname:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+    SubmitConvertTaskDTO:
+      type: object
+      required: [sourceFileId, targetFormat]
+      properties:
+        sourceFileId:
+          type: integer
+          format: int64
+          example: 2045541520231673858
+        targetFormat:
+          type: string
+          example: pdf
+    UpdateFileExpireDaysDTO:
+      type: object
+      required: [days]
+      properties:
+        days:
+          type: integer
+          format: int32
+          example: 30
+
+    LoginVO:
+      type: object
+      properties:
+        token:
+          type: string
+        tokenType:
+          type: string
+          example: Bearer
+        expiresAt:
+          type: integer
+          format: int64
+    UserInfoVO:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        username:
+          type: string
+        nickname:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        role:
+          type: string
+          example: USER
+    FileInfoVO:
+      type: object
+      properties:
+        userId:
+          type: string
+          description: 后端按字符串返回长整型 ID
+        id:
+          type: string
+        originalName:
+          type: string
+        storedName:
+          type: string
+        fileUrl:
+          type: string
+        fileSize:
+          type: integer
+          format: int64
+        fileExt:
+          type: string
+        mimeType:
+          type: string
+        fileCategory:
+          type: string
+          example: SOURCE
+        storageProvider:
+          type: string
+          example: R2
+        uploadTime:
+          type: string
+          format: date-time
+        expireTime:
+          type: string
+          format: date-time
+    ConvertTaskVO:
+      type: object
+      properties:
+        id:
+          type: string
+        taskNo:
+          type: string
+        sourceFileId:
+          type: string
+        resultFileId:
+          type: string
+          nullable: true
+        userId:
+          type: string
+        sourceFormat:
+          type: string
+        targetFormat:
+          type: string
+        status:
+          type: string
+          example: PROCESSING
+        progress:
+          type: integer
+        failReason:
+          type: string
+          nullable: true
+        retryCount:
+          type: integer
+        submitTime:
+          type: string
+          format: date-time
+        startTime:
+          type: string
+          format: date-time
+          nullable: true
+        finishTime:
+          type: string
+          format: date-time
+          nullable: true
+    ConvertRecordVO:
+      type: object
+      properties:
+        id:
+          type: string
+        resultFileId:
+          type: string
+          nullable: true
+        taskId:
+          type: string
+        sourceName:
+          type: string
+        sourceFormat:
+          type: string
+        targetFormat:
+          type: string
+        fileSize:
+          type: integer
+          format: int64
+        convertStatus:
+          type: string
+        downloadCount:
+          type: integer
+        createTime:
+          type: string
+          format: date-time
+    DashboardStatsVO:
+      type: object
+      properties:
+        totalTaskCount:
+          type: integer
+          format: int64
+        successTaskCount:
+          type: integer
+          format: int64
+        failedTaskCount:
+          type: integer
+          format: int64
+        successRate:
+          type: number
+          format: double
+        totalFileCount:
+          type: integer
+          format: int64
+        totalFileSize:
+          type: integer
+          format: int64
+        totalUserCount:
+          type: integer
+          format: int64
+        disabledUserCount:
+          type: integer
+          format: int64
+        formatStats:
+          type: array
+          items:
+            $ref: '#/components/schemas/FormatStatVO'
+        trendStats:
+          type: array
+          items:
+            $ref: '#/components/schemas/TrendStatVO'
+    FormatStatVO:
+      type: object
+      properties:
+        format:
+          type: string
+        count:
+          type: integer
+          format: int64
+    TrendStatVO:
+      type: object
+      properties:
+        date:
+          type: string
+        count:
+          type: integer
+          format: int64
+    AdminUserVO:
+      type: object
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+        nickname:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        role:
+          type: string
+        status:
+          type: integer
+        lastLoginTime:
+          type: string
+          format: date-time
+          nullable: true
+        createTime:
+          type: string
+          format: date-time
+    FileExpireConfigVO:
+      type: object
+      properties:
+        days:
+          type: integer
+          format: int32
+
+    PageBase:
+      type: object
+      properties:
+        records:
+          type: array
+          items: {}
+        total:
+          type: integer
+          format: int64
+        size:
+          type: integer
+          format: int64
+        current:
+          type: integer
+          format: int64
+        pages:
+          type: integer
+          format: int64
+    FileInfoPage:
+      allOf:
+        - $ref: '#/components/schemas/PageBase'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/FileInfoVO'
+    ConvertTaskPage:
+      allOf:
+        - $ref: '#/components/schemas/PageBase'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConvertTaskVO'
+    ConvertRecordPage:
+      allOf:
+        - $ref: '#/components/schemas/PageBase'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/ConvertRecordVO'
+    AdminUserPage:
+      allOf:
+        - $ref: '#/components/schemas/PageBase'
+        - type: object
+          properties:
+            records:
+              type: array
+              items:
+                $ref: '#/components/schemas/AdminUserVO'

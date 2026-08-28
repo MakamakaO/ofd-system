@@ -1,0 +1,127 @@
+<mxfile host="app.diagrams.net" modified="2026-05-08T13:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="business-flow" name="系统业务流程图">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1700" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="系统业务流程图" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#4956E8;fillColor=#EEF1FF;fontSize=20;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="560" y="30" width="360" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="start" value="开始" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#5B67F1;fillColor=#F5F7FF;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="120" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step1" value="用户访问系统&#xa;进入登录或注册页面" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="555" y="205" width="370" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="judge1" value="是否已有账号？" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#F08A24;fillColor=#FFF7E8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="320" width="260" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step2" value="新用户注册&#xa;填写用户名、密码及基础资料" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="150" y="335" width="280" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step3" value="用户登录&#xa;系统完成身份认证并签发 JWT" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="555" y="470" width="370" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="judge2" value="登录角色是否为管理员？" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#F08A24;fillColor=#FFF7E8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="605" y="590" width="270" height="115" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="userFlow1" value="普通用户进入工作台&#xa;查看个人统计与导航模块" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="610" width="300" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="adminFlow1" value="管理员进入后台总览&#xa;查看全站统计与管理入口" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="980" y="610" width="300" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="userFlow2" value="用户上传源文件&#xa;系统保存文件到 R2 并写入 file_info" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="740" width="300" height="88" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="userFlow3" value="用户在转换页面选择&#xa;源文件与目标格式" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="865" width="300" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="userFlow4" value="系统创建转换任务&#xa;写入 convert_task 和 Redis" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="985" width="300" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="userFlow5" value="异步执行器处理任务&#xa;下载源文件并调用对应 ConvertHandler" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="1105" width="300" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="judge3" value="转换是否成功？" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#F08A24;fillColor=#FFF7E8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="215" y="1235" width="230" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="failBranch" value="回写失败状态与原因&#xa;用户可在任务页查看并重试" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#E26666;fillColor=#FFF2F2;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="520" y="1245" width="270" height="88" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="successBranch1" value="上传结果文件到 R2&#xa;写入结果文件元数据" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="1385" width="300" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="successBranch2" value="回写 convert_task 成功状态&#xa;并生成 convert_record 历史记录" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="1505" width="300" height="88" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="successBranch3" value="前端轮询获取最新任务状态&#xa;用户在文件中心、任务页或历史页下载结果" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="180" y="1630" width="300" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="adminFlow2" value="管理员可在后台执行&#xa;用户管理、文件管理、任务管理" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="980" y="740" width="300" height="88" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="adminFlow3" value="管理员可修改文件保留策略&#xa;并手动清理过期文件" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="980" y="865" width="300" height="88" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="adminFlow4" value="管理员可查看失败任务&#xa;并发起重试" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="980" y="985" width="300" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end" value="系统业务流程结束" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="1745" width="380" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="start" target="step1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step1" target="judge1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="否" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge1" target="step2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step2" target="step3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="是" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge1" target="step3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step3" target="judge2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e7" value="否" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge2" target="userFlow1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="是" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge2" target="adminFlow1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e9" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="userFlow1" target="userFlow2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="userFlow2" target="userFlow3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="userFlow3" target="userFlow4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="userFlow4" target="userFlow5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="userFlow5" target="judge3"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e14" value="否" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge3" target="failBranch"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e15" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;" edge="1" parent="1" source="failBranch" target="end"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e16" value="是" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge3" target="successBranch1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e17" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="successBranch1" target="successBranch2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e18" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="successBranch2" target="successBranch3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e19" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="successBranch3" target="end"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e20" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="adminFlow1" target="adminFlow2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e21" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="adminFlow2" target="adminFlow3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e22" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="adminFlow3" target="adminFlow4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e23" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="adminFlow4" target="end"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

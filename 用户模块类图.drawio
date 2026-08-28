@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net" modified="2026-05-13T11:58:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="user-class-diagram" name="用户模块类图">
+    <mxGraphModel dx="1700" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="用户模块类图" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="640" y="20" width="360" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="说明：该类图结合当前项目实际实现，突出用户模块中控制层、服务层、持久层、实体类与 JWT 工具类之间的关系。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#9a3412;fontSize=14;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="70" width="1040" height="42" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="controller" value="UserController|+ getUserInfo()&#xa;+ updateProfile()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#1e1b4b;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="220" width="240" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="service" value="UserService|+ getUserInfo(userId)&#xa;+ updateProfile(userId, dto)&#xa;+ getByUsername(username)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#082f49;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="170" width="280" height="160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="serviceImpl" value="UserServiceImpl|- userMapper&#xa;+ getUserInfo(userId)&#xa;+ updateProfile(userId, dto)&#xa;+ getByUsername(username)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontColor=#1d4ed8;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="390" width="280" height="180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mapper" value="UserMapper|+ selectById(id)&#xa;+ selectOne(wrapper)&#xa;+ updateById(user)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#22c55e;fontColor=#14532d;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="220" width="240" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="userEntity" value="User (SysUser)|- id&#xa;- username&#xa;- password&#xa;- nickname&#xa;- email&#xa;- phone&#xa;- role&#xa;- status" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;fontColor=#78350f;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="190" width="240" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="jwtUtils" value="JwtUtils (JwtTokenProvider)|+ generateToken(user)&#xa;+ getUserId(token)&#xa;+ getRole(token)&#xa;+ validateToken(token)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="910" y="500" width="280" height="160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="调用" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="controller" target="service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="实现" style="endArrow=block;dashed=1;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="serviceImpl" target="service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="依赖" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="serviceImpl" target="mapper">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="映射" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="mapper" target="userEntity">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" value="用户信息生成/校验 Token" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="serviceImpl" target="jwtUtils">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6" value="登录态解析结果" style="endArrow=block;dashed=1;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="jwtUtils" target="controller">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="700"/>
+              <mxPoint x="300" y="700"/>
+              <mxPoint x="300" y="360"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

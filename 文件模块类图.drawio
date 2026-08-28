@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net" modified="2026-05-13T12:08:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="file-class-diagram" name="文件模块类图">
+    <mxGraphModel dx="1700" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="文件模块类图" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="640" y="20" width="360" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="说明：该类图结合当前项目实际实现，展示文件模块中的控制层、服务层、存储层、持久层、实体类与传输对象之间的调用关系。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#9a3412;fontSize=14;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="70" width="1060" height="42" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="controller" value="FileController|+ upload(file)&#xa;+ listFiles(dto)&#xa;+ download(id)&#xa;+ delete(id)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#1e1b4b;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="210" width="250" height="150" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="service" value="FileService|+ uploadFile(userId, file)&#xa;+ listFiles(userId, dto)&#xa;+ getDownloadInfo(userId, fileId)&#xa;+ deleteFile(userId, fileId)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#082f49;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="150" width="320" height="180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="serviceImpl" value="FileServiceImpl|- fileInfoMapper&#xa;- convertTaskMapper&#xa;- r2StorageService&#xa;+ uploadFile(...)&#xa;+ listFiles(...)&#xa;+ getDownloadInfo(...)&#xa;+ deleteFile(...)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontColor=#1d4ed8;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="400" width="320" height="220" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mapper" value="FileInfoMapper|+ selectById(id)&#xa;+ selectPage(page, wrapper)&#xa;+ insert(fileInfo)&#xa;+ updateById(fileInfo)&#xa;+ deleteById(id)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#22c55e;fontColor=#14532d;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="180" width="270" height="180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="storage" value="R2StorageService|+ uploadFile(objectKey, bytes, mimeType)&#xa;+ downloadFile(objectKey)&#xa;+ deleteFile(objectKey)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="450" width="310" height="160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="storageImpl" value="R2StorageServiceImpl|- s3Client&#xa;- r2Properties&#xa;+ uploadFile(...)&#xa;+ downloadFile(...)&#xa;+ deleteFile(...)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#fecaca;strokeColor=#dc2626;fontColor=#7f1d1d;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="670" width="310" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="entity" value="FileInfo|- id&#xa;- userId&#xa;- originalName&#xa;- storedName&#xa;- objectKey&#xa;- fileExt&#xa;- fileCategory&#xa;- uploadTime&#xa;- expireTime" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;fontColor=#78350f;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="170" width="240" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dto" value="FileQueryDTO|- pageNum&#xa;- pageSize&#xa;- fileCategory&#xa;- fileExt" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#a855f7;fontColor=#581c87;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="470" width="220" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vo" value="FileInfoVO|- id&#xa;- originalName&#xa;- fileExt&#xa;- fileCategory&#xa;- fileSize&#xa;- uploadTime&#xa;- expireTime" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#8b5cf6;fontColor=#4c1d95;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="470" width="240" height="180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="调用" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="controller" target="service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="实现" style="endArrow=block;dashed=1;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="serviceImpl" target="service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="使用查询条件" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="controller" target="dto">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="依赖" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="serviceImpl" target="mapper">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" value="依赖" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="serviceImpl" target="storage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6" value="实现" style="endArrow=block;dashed=1;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="storageImpl" target="storage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" value="映射" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="mapper" target="entity">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e8" value="转换为返回对象" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="serviceImpl" target="vo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="620"/>
+              <mxPoint x="1260" y="620"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

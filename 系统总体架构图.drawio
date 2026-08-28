@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" modified="2026-05-11T15:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="system-architecture" name="系统总体架构图">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="OFD文档转换系统总体架构图" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#4956E8;fillColor=#EEF1FF;fontSize=22;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="500" y="30" width="600" height="64" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="client" value="客户端 / 浏览器&#xa;Chrome / Edge / Safari" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#F7F8FF;fontSize=16;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="110" y="190" width="220" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="frontend" value="前端展示层&#xa;Vue 3 + Vite + Tailwind CSS&#xa;Vue Router + Pinia + Axios" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#5B67F1;fillColor=#FFFFFF;fontSize=16;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="430" y="160" width="300" height="160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backend" value="后端服务层&#xa;Spring Boot + Spring Security&#xa;MyBatis-Plus + JWT + Async Task" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#FFFFFF;fontSize=16;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="880" y="140" width="340" height="200" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendApi" value="核心业务模块&#xa;• 认证与权限控制&#xa;• 文件管理&#xa;• 转换任务管理&#xa;• 转换历史管理&#xa;• 管理员后台管理" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#93D3AD;fillColor=#F6FFF9;fontSize=14;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="905" y="380" width="290" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="convertEngine" value="文档转换处理层&#xa;DocumentConvertRouter + ConvertHandler&#xa;OFDRW / PDFBox" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#F08A24;fillColor=#FFF8EE;fontSize=16;fontStyle=1;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="170" width="250" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mysql" value="MySQL&#xa;业务数据存储&#xa;用户、文件、任务、记录、配置" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#4F87C8;fillColor=#F5FAFF;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="660" width="220" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="redis" value="Redis&#xa;任务队列 / 状态 / 进度缓存" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#D85C5C;fillColor=#FFF7F7;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="660" width="220" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r2" value="Cloudflare R2 对象存储&#xa;源文件 / 结果文件实体" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#8C76E8;fillColor=#FAF8FF;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="660" width="240" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="页面访问 / 交互" style="endArrow=block;html=1;rounded=0;strokeColor=#7C87FF;fontSize=13;fontStyle=1;" edge="1" parent="1" source="client" target="frontend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="RESTful API / JSON" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;fontSize=13;fontStyle=1;" edge="1" parent="1" source="frontend" target="backend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="任务路由 / 文档转换调用" style="endArrow=block;html=1;rounded=0;strokeColor=#F08A24;fontSize=13;fontStyle=1;" edge="1" parent="1" source="backend" target="convertEngine">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="业务数据读写" style="endArrow=block;html=1;rounded=0;strokeColor=#4F87C8;fontSize=13;fontStyle=1;" edge="1" parent="1" source="backend" target="mysql">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="状态缓存 / 队列管理" style="endArrow=block;html=1;rounded=0;strokeColor=#D85C5C;fontSize=13;fontStyle=1;" edge="1" parent="1" source="backend" target="redis">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="文件上传 / 下载" style="endArrow=block;html=1;rounded=0;strokeColor=#8C76E8;fontSize=13;fontStyle=1;" edge="1" parent="1" source="backend" target="r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="说明：&#xa;1. 前端负责页面展示、交互和状态管理；&#xa;2. 后端负责认证鉴权、业务处理、异步任务调度；&#xa;3. MySQL 保存结构化业务数据；&#xa;4. Redis 保存任务实时状态与队列信息；&#xa;5. R2 保存源文件和结果文件实体；&#xa;6. OFDRW 与 PDFBox 负责真实文档转换。&#xa;" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#C0C6FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="500" width="250" height="240" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

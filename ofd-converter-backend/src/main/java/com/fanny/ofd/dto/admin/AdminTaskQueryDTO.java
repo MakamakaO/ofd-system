@@ -3,8 +3,8 @@ package com.fanny.ofd.dto.admin;
 import lombok.Data;
 
 @Data
-/**
- * 管理员任务列表查询参数。
+/*
+  管理员任务列表查询参数。
  */
 public class AdminTaskQueryDTO {
 

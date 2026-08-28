@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ofd-converter-backend
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 200MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.fanny.ofd.entity
+  global-config:
+    db-config:
+      id-type: assign_id
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+jwt:
+  secret: fanny-ofd-system-jwt-secret-key-2026-backend-secure
+  expiration: 7200000
+
+task:
+  queue-key: convert:queue
+
+app:
+  upload:
+    max-size: 104857600
+  file:
+    expire-days: 30
+
+  convert:
+    temp-dir: ${java.io.tmpdir}/ofd-converter
+    timeout-seconds: 120

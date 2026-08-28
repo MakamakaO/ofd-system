@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/ofd_converter?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: prod_user
+    password: prod_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+      timeout: 5000ms
+
+r2:
+  endpoint: https://your-account-id.r2.cloudflarestorage.com
+  access-key: your-prod-access-key
+  secret-key: your-prod-secret-key
+  bucket-name: your-prod-bucket-name
+  public-url: https://your-prod-public-domain

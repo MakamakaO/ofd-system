@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" modified="2026-05-08T11:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="file-upload-flow" name="文件上传流程图">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="文件上传流程图" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#4956E8;fillColor=#EEF1FF;fontSize=20;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="520" y="30" width="360" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="start" value="开始" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#5B67F1;fillColor=#F5F7FF;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="120" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step1" value="用户进入文件中心页面&#xa;点击“选择文件”或拖拽文件" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="540" y="210" width="320" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step2" value="前端获取本地文件对象&#xa;生成 FormData" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="330" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step3" value="前端调用上传接口&#xa;POST /file/upload&#xa;Content-Type: multipart/form-data" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="510" y="450" width="380" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step4" value="后端接收文件上传请求&#xa;FileController → FileService" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="540" y="585" width="320" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step5" value="读取文件基础信息&#xa;原始文件名、扩展名、大小、MIME 类型" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="705" width="340" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="judge1" value="文件类型与大小是否合法？" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#F08A24;fillColor=#FFF7E8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="565" y="835" width="270" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fail1" value="上传失败&#xa;返回错误提示&#xa;如文件为空/格式不支持/超出大小限制" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#E26666;fillColor=#FFF2F2;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="930" y="850" width="300" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step6" value="生成存储文件名 storedName&#xa;与对象键 objectKey" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="535" y="995" width="330" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step7" value="调用 R2 存储服务上传文件实体&#xa;写入 Cloudflare R2" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="535" y="1115" width="330" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step8" value="构建 FileInfo 元数据&#xa;设置 userId、fileCategory、expireTime 等字段" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="510" y="1235" width="380" height="94" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step9" value="写入 file_info 数据表" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="565" y="1365" width="270" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step10" value="后端返回 FileInfoVO&#xa;包含文件 ID、名称、格式、大小、上传时间等信息" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="495" y="1475" width="410" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step11" value="前端提示上传成功&#xa;刷新源文件列表" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="565" y="1605" width="270" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end1" value="上传成功" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="585" y="1720" width="230" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end2" value="结束" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#E26666;fillColor=#FFF2F2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="995" width="130" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="start" target="step1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step1" target="step2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step2" target="step3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step3" target="step4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step4" target="step5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step5" target="judge1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e7" value="否" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge1" target="fail1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;" edge="1" parent="1" source="fail1" target="end2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e9" value="是" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge1" target="step6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step6" target="step7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step7" target="step8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step8" target="step9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step9" target="step10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e14" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step10" target="step11"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e15" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step11" target="end1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

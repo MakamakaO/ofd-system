@@ -1,0 +1,89 @@
+<mxfile host="app.diagrams.net" modified="2026-05-12T09:15:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="clean-er-diagram" name="系统E-R图">
+    <mxGraphModel dx="1800" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="系统 E-R 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#172554;" vertex="1" parent="1">
+          <mxGeometry x="740" y="20" width="320" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="说明：仅保留论文展示所需的核心实体、主键/外键及关键业务字段。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#9a3412;fontSize=14;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="560" y="70" width="680" height="42" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sysUser" value="sys_user&#xa;────────────&#xa;PK id&#xa;username&#xa;nickname&#xa;role&#xa;status&#xa;create_time" style="shape=swimlane;rounded=1;whiteSpace=wrap;html=1;startSize=34;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#1e1b4b;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="220" width="220" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fileInfo" value="file_info&#xa;────────────&#xa;PK id&#xa;FK user_id&#xa;original_name&#xa;file_ext&#xa;file_category&#xa;object_key&#xa;upload_time&#xa;expire_time" style="shape=swimlane;rounded=1;whiteSpace=wrap;html=1;startSize=34;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#082f49;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="170" width="240" height="260" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="convertTask" value="convert_task&#xa;────────────&#xa;PK id&#xa;task_no&#xa;FK user_id&#xa;FK source_file_id&#xa;FK result_file_id&#xa;source_format&#xa;target_format&#xa;status&#xa;progress&#xa;submit_time" style="shape=swimlane;rounded=1;whiteSpace=wrap;html=1;startSize=34;fillColor=#dcfce7;strokeColor=#22c55e;fontColor=#14532d;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="150" width="255" height="300" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="convertRecord" value="convert_record&#xa;────────────&#xa;PK id&#xa;FK user_id&#xa;FK task_id&#xa;source_name&#xa;source_format&#xa;target_format&#xa;convert_status&#xa;download_count&#xa;create_time" style="shape=swimlane;rounded=1;whiteSpace=wrap;html=1;startSize=34;fillColor=#fef3c7;strokeColor=#f59e0b;fontColor=#78350f;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="180" width="245" height="270" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sysConfig" value="sys_config&#xa;────────────&#xa;PK id&#xa;config_key&#xa;config_value&#xa;remark&#xa;update_time" style="shape=swimlane;rounded=1;whiteSpace=wrap;html=1;startSize=34;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="610" width="220" height="180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sysLog" value="sys_log&#xa;────────────&#xa;PK id&#xa;FK user_id&#xa;module&#xa;operation_type&#xa;status&#xa;message&#xa;create_time" style="shape=swimlane;rounded=1;whiteSpace=wrap;html=1;startSize=34;fillColor=#f3e8ff;strokeColor=#a855f7;fontColor=#581c87;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="600" width="230" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r1" value="1..n&#xa;拥有文件" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=2;fontSize=14;fontColor=#1d4ed8;" edge="1" parent="1" source="sysUser" target="fileInfo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r2" value="1..n&#xa;提交任务" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;fontSize=14;fontColor=#166534;" edge="1" parent="1" source="sysUser" target="convertTask">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r3" value="1..n&#xa;产生记录" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;fontSize=14;fontColor=#92400e;" edge="1" parent="1" source="sysUser" target="convertRecord">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="470"/>
+              <mxPoint x="1180" y="470"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="r4" value="源文件&#xa;source_file_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#0891b2;strokeWidth=2;fontSize=14;fontColor=#0e7490;" edge="1" parent="1" source="fileInfo" target="convertTask">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r5" value="结果文件&#xa;result_file_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#0f766e;strokeWidth=2;fontSize=14;fontColor=#115e59;" edge="1" parent="1" source="convertTask" target="fileInfo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="390"/>
+              <mxPoint x="790" y="390"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="r6" value="1..1 / 1..n&#xa;任务历史" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#65a30d;strokeWidth=2;fontSize=14;fontColor=#3f6212;" edge="1" parent="1" source="convertTask" target="convertRecord">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r7" value="1..n&#xa;审计日志" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#9333ea;strokeWidth=2;fontSize=14;fontColor=#6b21a8;" edge="1" parent="1" source="sysUser" target="sysLog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="700"/>
+              <mxPoint x="1140" y="700"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="desc" value="关键说明：&#xa;1. file_info 同时保存 SOURCE 与 RESULT 两类文件。&#xa;2. convert_task 通过 source_file_id 与 result_file_id 串联一次转换前后文件。&#xa;3. convert_record 保存用户历史记录，删除历史时任务可保留。&#xa;4. sys_config 保存文件保留天数等系统配置。&#xa;5. sys_log 为系统审计/日志扩展表。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;fontSize=14;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="590" width="260" height="220" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

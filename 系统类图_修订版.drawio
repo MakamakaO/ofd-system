@@ -1,0 +1,167 @@
+<mxfile host="app.diagrams.net" modified="2026-05-21T10:20:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="system-class-diagram" name="系统类图_修订版">
+    <mxGraphModel dx="1900" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="OFD文档转换系统类图" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#4956E8;fillColor=#EEF1FF;fontSize=22;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="690" y="20" width="520" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="说明：该图从系统整体角度展示控制层、业务层、支撑层、持久层与实体层之间的主要类关系。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#9a3412;fontSize=14;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="420" y="95" width="1060" height="42" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lane1" value="控制层" style="swimlane;html=1;rounded=0;startSize=30;horizontal=0;fillColor=#F8FAFF;strokeColor=#C9D2FF;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="300" height="940" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2" value="业务层" style="swimlane;html=1;rounded=0;startSize=30;horizontal=0;fillColor=#F8FAFF;strokeColor=#C9D2FF;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="160" width="520" height="940" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane3" value="支撑层" style="swimlane;html=1;rounded=0;startSize=30;horizontal=0;fillColor=#F8FAFF;strokeColor=#C9D2FF;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="160" width="420" height="940" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane4" value="持久层" style="swimlane;html=1;rounded=0;startSize=30;horizontal=0;fillColor=#F8FAFF;strokeColor=#C9D2FF;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="160" width="280" height="940" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane5" value="实体层" style="swimlane;html=1;rounded=0;startSize=30;horizontal=0;fillColor=#F8FAFF;strokeColor=#C9D2FF;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="160" width="300" height="940" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="c1" value="AuthController|+ register()&#xa;+ login()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;fontColor=#1E1B4B;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="210" width="220" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="FileController|+ upload()&#xa;+ list()&#xa;+ download()&#xa;+ delete()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;fontColor=#1E1B4B;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="380" width="220" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="ConvertTaskController|+ submit()&#xa;+ retry()&#xa;+ list()&#xa;+ detail()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;fontColor=#1E1B4B;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="580" width="220" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="ConvertRecordController|+ list()&#xa;+ delete()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;fontColor=#1E1B4B;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="780" width="220" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="Admin*Controller|+ dashboard()&#xa;+ userManage()&#xa;+ fileManage()&#xa;+ taskManage()&#xa;+ configManage()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;fontColor=#1E1B4B;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="950" width="220" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s1" value="AuthService|+ register()&#xa;+ login()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#082F49;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="190" width="190" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1i" value="AuthServiceImpl|- userService&#xa;- jwtTokenProvider&#xa;+ register()&#xa;+ login()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1D4ED8;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="180" width="210" height="130" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s2" value="FileService|+ upload()&#xa;+ pageList()&#xa;+ downloadFile()&#xa;+ deleteById()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#082F49;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="370" width="190" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2i" value="FileServiceImpl|- fileInfoMapper&#xa;- r2StorageService&#xa;- convertTaskMapper&#xa;+ upload()&#xa;+ pageList()&#xa;+ downloadFile()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1D4ED8;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="350" width="210" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s3" value="ConvertTaskService|+ submitTask()&#xa;+ retryTask()&#xa;+ pageList()&#xa;+ getDetail()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#082F49;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="570" width="190" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3i" value="ConvertTaskServiceImpl|- fileService&#xa;- convertTaskQueueService&#xa;- convertTaskExecutor&#xa;+ submitTask()&#xa;+ retryTask()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1D4ED8;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="550" width="210" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s4" value="ConvertRecordService|+ save()&#xa;+ pageList()&#xa;+ deleteById()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#082F49;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="780" width="190" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4i" value="ConvertRecordServiceImpl|- convertRecordMapper&#xa;- convertTaskMapper&#xa;- fileInfoMapper&#xa;+ save()&#xa;+ pageList()&#xa;+ deleteById()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1D4ED8;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="760" width="210" height="170" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s5" value="DocumentConvertService|+ convert(sourceFile, targetFormat, taskId)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#082F49;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="390" y="960" width="190" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5i" value="DocumentConvertServiceImpl|- documentConvertRouter&#xa;+ convert(...)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1D4ED8;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="950" width="210" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="x1" value="JwtTokenProvider|+ generateToken()&#xa;+ validateToken()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#7F1D1D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="190" width="210" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="x2" value="R2StorageService|+ uploadFile()&#xa;+ uploadBytes()&#xa;+ downloadFile()&#xa;+ deleteFile()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#7F1D1D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="350" width="230" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="x3" value="ConvertTaskQueueService|+ markWaiting()&#xa;+ setStatus()&#xa;+ setProgress()&#xa;+ getStatus()&#xa;+ getProgress()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#7F1D1D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="550" width="230" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="x4" value="ConvertTaskExecutor|+ execute(taskId)&#xa;+ convertWithTimeout(...)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#7F1D1D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="770" width="230" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="x5" value="DocumentConvertRouter|+ getHandler(sourceFormat, targetFormat)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#7F1D1D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="950" width="230" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="x6" value="ConvertHandler|+ support()&#xa;+ convert()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#7F1D1D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="1080" width="230" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m1" value="SysUserMapper" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#22C55E;fontColor=#14532D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="210" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="FileInfoMapper" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#22C55E;fontColor=#14532D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="390" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="ConvertTaskMapper" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#22C55E;fontColor=#14532D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="600" width="180" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4" value="ConvertRecordMapper" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#22C55E;fontColor=#14532D;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="810" width="180" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="SysUser" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="200" width="170" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="FileInfo" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="380" width="170" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="ConvertTask" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="590" width="170" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="ConvertRecord" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="800" width="170" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r1" value="调用" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="c1" target="s1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r2" value="调用" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="c2" target="s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r3" value="调用" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="c3" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r4" value="调用" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="c4" target="s4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r5" value="调用" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="c5" target="s3"><mxGeometry relative="1" as="geometry">
+          <Array as="points"><mxPoint x="320" y="1010"/><mxPoint x="380" y="1010"/></Array>
+        </mxGeometry></mxCell>
+
+        <mxCell id="r6" value="实现" style="endArrow=block;dashed=1;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s1i" target="s1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r7" value="实现" style="endArrow=block;dashed=1;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s2i" target="s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r8" value="实现" style="endArrow=block;dashed=1;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s3i" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r9" value="实现" style="endArrow=block;dashed=1;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s4i" target="s4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r10" value="实现" style="endArrow=block;dashed=1;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s5i" target="s5"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="r11" value="依赖" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s1i" target="x1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r12" value="依赖" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s2i" target="x2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r13" value="依赖" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s3i" target="x3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r14" value="触发执行" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s3i" target="x4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r15" value="调用" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="x4" target="s5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r16" value="依赖" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s5i" target="x5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r17" value="选择处理器" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="x5" target="x6"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="r18" value="访问" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s1i" target="m1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r19" value="访问" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s2i" target="m2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r20" value="访问" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s3i" target="m3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r21" value="访问" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="s4i" target="m4"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="r22" value="映射" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="m1" target="e1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r23" value="映射" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="m2" target="e2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r24" value="映射" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="m3" target="e3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="r25" value="映射" style="endArrow=block;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="m4" target="e4"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="r26" value="关联源文件" style="endArrow=block;dashed=1;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="e3" target="e2"><mxGeometry relative="1" as="geometry">
+          <Array as="points"><mxPoint x="1710" y="540"/><mxPoint x="1710" y="460"/></Array>
+        </mxGeometry></mxCell>
+        <mxCell id="r27" value="生成记录" style="endArrow=block;dashed=1;html=1;strokeColor=#4B5563;strokeWidth=2;fontSize=12;" edge="1" parent="1" source="e3" target="e4"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

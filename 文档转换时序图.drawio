@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net" modified="2026-05-14T09:30:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="convert-sequence-style2" name="文档转换时序图">
+    <mxGraphModel dx="1900" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="文档转换时序图" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="730" y="20" width="360" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="actor" value="用户" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=16;fontStyle=1;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="80" y="70" width="80" height="140" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="uiHead" value="Vue前端" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="250" y="110" width="130" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ctrlHead" value="ConvertController" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="110" width="170" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="svcHead" value="ConvertService" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="710" y="110" width="150" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="redisHead" value="Redis队列" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="110" width="130" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="asyncHead" value="异步线程" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="110" width="130" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="convHead" value="转换器" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1360" y="110" width="110" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="objHead" value="对象存储" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1550" y="110" width="120" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="dbHead" value="数据库" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1750" y="110" width="110" height="48" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="l1" value="" style="shape=line;strokeWidth=1.5;dashed=1;dashPattern=2 4;strokeColor=#9ca3af;" vertex="1" parent="1"><mxGeometry x="120" y="210" width="1" height="1260" as="geometry"/></mxCell>
+        <mxCell id="l2" value="" style="shape=line;strokeWidth=1.5;dashed=1;dashPattern=2 4;strokeColor=#9ca3af;" vertex="1" parent="1"><mxGeometry x="315" y="158" width="1" height="1312" as="geometry"/></mxCell>
+        <mxCell id="l3" value="" style="shape=line;strokeWidth=1.5;dashed=1;dashPattern=2 4;strokeColor=#9ca3af;" vertex="1" parent="1"><mxGeometry x="545" y="158" width="1" height="1312" as="geometry"/></mxCell>
+        <mxCell id="l4" value="" style="shape=line;strokeWidth=1.5;dashed=1;dashPattern=2 4;strokeColor=#9ca3af;" vertex="1" parent="1"><mxGeometry x="785" y="158" width="1" height="1312" as="geometry"/></mxCell>
+        <mxCell id="l5" value="" style="shape=line;strokeWidth=1.5;dashed=1;dashPattern=2 4;strokeColor=#9ca3af;" vertex="1" parent="1"><mxGeometry x="1005" y="158" width="1" height="1312" as="geometry"/></mxCell>
+        <mxCell id="l6" value="" style="shape=line;strokeWidth=1.5;dashed=1;dashPattern=2 4;strokeColor=#9ca3af;" vertex="1" parent="1"><mxGeometry x="1215" y="158" width="1" height="1312" as="geometry"/></mxCell>
+        <mxCell id="l7" value="" style="shape=line;strokeWidth=1.5;dashed=1;dashPattern=2 4;strokeColor=#9ca3af;" vertex="1" parent="1"><mxGeometry x="1415" y="158" width="1" height="1312" as="geometry"/></mxCell>
+        <mxCell id="l8" value="" style="shape=line;strokeWidth=1.5;dashed=1;dashPattern=2 4;strokeColor=#9ca3af;" vertex="1" parent="1"><mxGeometry x="1610" y="158" width="1" height="1312" as="geometry"/></mxCell>
+        <mxCell id="l9" value="" style="shape=line;strokeWidth=1.5;dashed=1;dashPattern=2 4;strokeColor=#9ca3af;" vertex="1" parent="1"><mxGeometry x="1805" y="158" width="1" height="1312" as="geometry"/></mxCell>
+
+        <mxCell id="a1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="305" y="220" width="20" height="60" as="geometry"/></mxCell>
+        <mxCell id="a2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="535" y="270" width="20" height="120" as="geometry"/></mxCell>
+        <mxCell id="a3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="775" y="320" width="20" height="240" as="geometry"/></mxCell>
+        <mxCell id="a4" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="995" y="520" width="20" height="60" as="geometry"/></mxCell>
+        <mxCell id="a5" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1205" y="620" width="20" height="440" as="geometry"/></mxCell>
+        <mxCell id="a6" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1405" y="820" width="20" height="90" as="geometry"/></mxCell>
+        <mxCell id="a7" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1600" y="760" width="20" height="60" as="geometry"/></mxCell>
+        <mxCell id="a8" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1795" y="370" width="20" height="90" as="geometry"/></mxCell>
+        <mxCell id="a9" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="1795" y="680" width="20" height="370" as="geometry"/></mxCell>
+
+        <mxCell id="m1" value="1：选择源文件与目标格式，点击开始转换" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="120" y="250" as="sourcePoint"/><mxPoint x="305" y="250" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m2" value="2：提交转换请求" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325" y="300" as="sourcePoint"/><mxPoint x="535" y="300" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m3" value="3：调用 submitTask()" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="555" y="350" as="sourcePoint"/><mxPoint x="775" y="350" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m4" value="4：查询源文件并校验权限/格式" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="795" y="400" as="sourcePoint"/><mxPoint x="1795" y="400" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m5" value="5：返回校验结果" style="edgeStyle=none;html=1;endArrow=open;dashed=1;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1795" y="450" as="sourcePoint"/><mxPoint x="795" y="450" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m6" value="6：写入 convert_task" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="795" y="500" as="sourcePoint"/><mxPoint x="1795" y="500" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m7" value="7：初始化 WAITING / progress=0" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="795" y="550" as="sourcePoint"/><mxPoint x="995" y="550" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m8" value="8：返回 taskId" style="edgeStyle=none;html=1;endArrow=open;dashed=1;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="775" y="600" as="sourcePoint"/><mxPoint x="555" y="600" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m9" value="9：返回创建结果" style="edgeStyle=none;html=1;endArrow=open;dashed=1;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="535" y="650" as="sourcePoint"/><mxPoint x="325" y="650" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m10" value="10：消费任务" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1015" y="670" as="sourcePoint"/><mxPoint x="1205" y="670" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m11" value="11：查询任务与源文件信息" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1225" y="720" as="sourcePoint"/><mxPoint x="1795" y="720" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m12" value="12：返回任务与文件数据" style="edgeStyle=none;html=1;endArrow=open;dashed=1;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1795" y="770" as="sourcePoint"/><mxPoint x="1225" y="770" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m13" value="13：下载源文件" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1225" y="800" as="sourcePoint"/><mxPoint x="1600" y="800" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m14" value="14：返回源文件字节流" style="edgeStyle=none;html=1;endArrow=open;dashed=1;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1600" y="850" as="sourcePoint"/><mxPoint x="1225" y="850" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m15" value="15：调用 convert()" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1225" y="880" as="sourcePoint"/><mxPoint x="1405" y="880" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m16" value="16：返回转换结果字节流" style="edgeStyle=none;html=1;endArrow=open;dashed=1;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1405" y="930" as="sourcePoint"/><mxPoint x="1225" y="930" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m17" value="17：上传结果文件" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1225" y="980" as="sourcePoint"/><mxPoint x="1600" y="980" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m18" value="18：返回结果文件地址" style="edgeStyle=none;html=1;endArrow=open;dashed=1;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1600" y="1030" as="sourcePoint"/><mxPoint x="1225" y="1030" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m19" value="19：写入结果文件、任务状态、转换记录" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1225" y="1060" as="sourcePoint"/><mxPoint x="1795" y="1060" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m20" value="20：前端轮询查询任务状态" style="edgeStyle=none;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="325" y="1150" as="sourcePoint"/><mxPoint x="535" y="1150" as="targetPoint"/></mxGeometry></mxCell>
+        <mxCell id="m21" value="21：返回任务状态/结果信息" style="edgeStyle=none;html=1;endArrow=open;dashed=1;strokeColor=#374151;strokeWidth=2;fontSize=12;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="515" y="1200" as="sourcePoint"/><mxPoint x="325" y="1200" as="targetPoint"/></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

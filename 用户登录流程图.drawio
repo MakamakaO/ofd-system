@@ -1,0 +1,86 @@
+<mxfile host="app.diagrams.net" modified="2026-05-08T10:30:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="user-login-flow" name="用户登录流程图">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="用户登录流程图" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#4956E8;fillColor=#EEF1FF;fontSize=20;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="520" y="30" width="360" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="start" value="开始" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#5B67F1;fillColor=#F5F7FF;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="120" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step1" value="用户打开登录页面&#xa;输入用户名和密码" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="210" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step2" value="前端调用登录接口&#xa;POST /auth/login" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="330" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step3" value="后端接收登录请求&#xa;AuthController → AuthService" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="450" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step4" value="根据用户名查询用户信息&#xa;校验账号状态与密码" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="570" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="judge1" value="账号存在且密码正确？" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#F08A24;fillColor=#FFF7E8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="585" y="690" width="230" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fail1" value="登录失败&#xa;返回错误信息&#xa;如用户名或密码错误/用户被禁用" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#E26666;fillColor=#FFF2F2;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="930" y="700" width="260" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step5" value="生成 JWT Token&#xa;写入 userId、role、expiresAt" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="840" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step6" value="后端返回登录结果&#xa;token + tokenType + expiresAt" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="960" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step7" value="前端保存登录态&#xa;写入 Pinia / localStorage" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1080" width="280" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step8" value="前端继续请求&#xa;GET /user/info&#xa;获取当前用户资料" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="230" y="1080" width="250" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step9" value="根据角色与路由逻辑&#xa;进入用户工作台或管理员后台" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="230" y="1210" width="250" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end1" value="登录成功" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="1340" width="130" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end2" value="结束" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#E26666;fillColor=#FFF2F2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="995" y="840" width="130" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="start" target="step1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step1" target="step2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step2" target="step3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step3" target="step4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step4" target="judge1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e6" value="否" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge1" target="fail1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;" edge="1" parent="1" source="fail1" target="end2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e8" value="是" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge1" target="step5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step5" target="step6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step6" target="step7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step7" target="step8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step8" target="step9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step9" target="end1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

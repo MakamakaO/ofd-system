@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" modified="2026-05-15T10:00:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="task-state-flow" name="任务状态流转图">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="任务状态流转图" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="520" y="30" width="320" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="说明：结合当前项目实现，任务提交后进入 WAITING，异步执行后进入 PROCESSING，最终成功转为 SUCCESS，异常或超时转为 FAILED。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#9a3412;fontSize=14;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="90" width="1000" height="42" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="start" value="任务提交" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6b7280;strokeWidth=2;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="310" width="110" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="waiting" value="WAITING&#xa;等待执行" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;strokeWidth=2;fontColor=#1e1b4b;fontSize=20;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="310" y="280" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="processing" value="PROCESSING&#xa;正在转换" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=2;fontColor=#082f49;fontSize=20;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="610" y="280" width="210" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="success" value="SUCCESS&#xa;转换成功" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#22c55e;strokeWidth=2;fontColor=#14532d;fontSize=20;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="940" y="180" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="failed" value="FAILED&#xa;转换失败" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;strokeWidth=2;fontColor=#7f1d1d;fontSize=20;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="940" y="390" width="200" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="创建任务并写入初始状态" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="start" target="waiting">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="异步线程开始处理" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="waiting" target="processing">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="转换完成 / 上传结果文件 / 写入记录" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="processing" target="success">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="转换异常 / 超时 / 文件不存在" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#374151;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="processing" target="failed">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tip1" value="初始进度：0%" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#9ca3af;fontColor=#374151;fontSize=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="345" y="430" width="130" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tip2" value="处理中持续更新进度" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#9ca3af;fontColor=#374151;fontSize=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="645" y="430" width="140" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tip3" value="支持结果下载" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#9ca3af;fontColor=#374151;fontSize=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="975" y="320" width="130" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="tip4" value="支持失败重试" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f9fafb;strokeColor=#9ca3af;fontColor=#374151;fontSize=12;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="975" y="530" width="130" height="36" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

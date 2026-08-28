@@ -1,0 +1,134 @@
+<mxfile host="app.diagrams.net" modified="2026-05-08T12:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="async-task-flow" name="异步任务处理流程图">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="异步任务处理流程图" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#4956E8;fillColor=#EEF1FF;fontSize=20;fontStyle=1;arcSize=14;" vertex="1" parent="1">
+          <mxGeometry x="540" y="30" width="420" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="start" value="开始" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#5B67F1;fillColor=#F5F7FF;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="690" y="120" width="120" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step1" value="用户提交转换任务&#xa;任务已写入数据库" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="575" y="210" width="350" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step2" value="系统调用队列服务&#xa;将 taskId 放入 Redis 队列" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="565" y="330" width="370" height="82" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step3" value="Redis 中写入初始状态&#xa;status=WAITING，progress=0" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#7C87FF;fillColor=#FFFFFF;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="450" width="380" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step4" value="异步执行器线程获取任务&#xa;ConvertTaskExecutor.execute(taskId)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="540" y="570" width="420" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step5" value="查询任务信息与源文件信息&#xa;校验任务和源文件是否有效" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="545" y="690" width="410" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="judge1" value="任务与源文件是否存在？" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#F08A24;fillColor=#FFF7E8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="815" width="300" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fail1" value="回写 FAILED 状态&#xa;记录失败原因&#xa;结束处理" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#E26666;fillColor=#FFF2F2;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="965" y="825" width="240" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step6" value="更新任务开始时间&#xa;status=PROCESSING，progress=10/20" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="530" y="975" width="440" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step7" value="通过超时保护调用转换服务&#xa;convertWithTimeout(...)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="550" y="1095" width="400" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step8" value="转换服务下载源文件字节&#xa;必要时写入临时目录" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1215" width="380" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step9" value="DocumentConvertRouter 按&#xa;源格式 + 目标格式选择 ConvertHandler" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="535" y="1335" width="430" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step10" value="具体 ConvertHandler 执行真实转换&#xa;返回结果文件字节数组" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="545" y="1465" width="410" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="judge2" value="转换是否成功完成？" style="rhombus;whiteSpace=wrap;html=1;strokeColor=#F08A24;fillColor=#FFF7E8;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="1590" width="300" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fail2" value="回写 FAILED 状态、失败原因、finishTime&#xa;同步 Redis 状态与进度" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#E26666;fillColor=#FFF2F2;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="965" y="1600" width="300" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step11" value="上传结果文件到 R2&#xa;并生成结果文件元数据" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="550" y="1750" width="400" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step12" value="写入 file_info（RESULT）&#xa;得到 resultFileId" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="575" y="1870" width="350" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step13" value="更新 convert_task&#xa;status=SUCCESS，progress=100，写入 resultFileId、finishTime" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1990" width="500" height="92" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step14" value="生成 convert_record 历史记录" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="585" y="2120" width="330" height="76" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step15" value="同步 Redis 任务状态&#xa;status=SUCCESS，progress=100" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="555" y="2230" width="390" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="step16" value="前端轮询任务详情或列表接口&#xa;读取最新任务状态与进度" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="545" y="2350" width="410" height="84" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end1" value="异步任务处理完成" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#39A96B;fillColor=#F2FFF7;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="585" y="2470" width="330" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="end2" value="结束" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;strokeColor=#E26666;fillColor=#FFF2F2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="1750" width="130" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="start" target="step1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step1" target="step2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step2" target="step3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step3" target="step4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step4" target="step5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" style="endArrow=block;html=1;rounded=0;strokeColor=#5B67F1;" edge="1" parent="1" source="step5" target="judge1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e7" value="否" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge1" target="fail1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;" edge="1" parent="1" source="fail1" target="end2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e9" value="是" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge1" target="step6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step6" target="step7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step7" target="step8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step8" target="step9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step9" target="step10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e14" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step10" target="judge2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e15" value="否" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge2" target="fail2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e16" style="endArrow=block;html=1;rounded=0;strokeColor=#E26666;" edge="1" parent="1" source="fail2" target="end2"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="e17" value="是" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;fontSize=13;fontStyle=1;" edge="1" parent="1" source="judge2" target="step11"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e18" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step11" target="step12"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e19" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step12" target="step13"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e20" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step13" target="step14"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e21" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step14" target="step15"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e22" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step15" target="step16"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e23" style="endArrow=block;html=1;rounded=0;strokeColor=#39A96B;" edge="1" parent="1" source="step16" target="end1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

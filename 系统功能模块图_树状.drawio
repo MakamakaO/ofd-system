@@ -1,0 +1,124 @@
+<mxfile host="app.diagrams.net" modified="2026-05-11T22:48:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="tree-module-diagram" name="系统功能模块图（树状）">
+    <mxGraphModel dx="1800" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="系统功能模块图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#172554;" vertex="1" parent="1">
+          <mxGeometry x="710" y="20" width="380" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rootNode" value="OFD文档转换系统" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c7d2fe;strokeColor=#4f46e5;fontColor=#1e1b4b;fontSize=22;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="720" y="90" width="260" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="userSide" value="用户端功能模块" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontColor=#1e3a8a;fontSize=20;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="120" y="250" width="260" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="adminSide" value="管理员端功能模块" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#22c55e;fontColor=#14532d;fontSize=20;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="660" y="250" width="260" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="supportSide" value="系统支撑模块" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;fontSize=20;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="250" width="260" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="u1" value="用户认证与个人中心&#xa;注册 / 登录 / 查看资料 / 修改资料" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#60a5fa;fontColor=#1d4ed8;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="240" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="u2" value="文件中心模块&#xa;上传文件 / 查看文件 / 删除文件 / 下载结果" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#60a5fa;fontColor=#1d4ed8;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="300" y="400" width="240" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="u3" value="文档转换模块&#xa;选择源文件 / 选择目标格式 / 提交任务 / 重试失败任务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#60a5fa;fontColor=#1d4ed8;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="40" y="530" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="u4" value="记录与统计模块&#xa;查看任务状态 / 查看历史记录 / 查看工作台统计" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#60a5fa;fontColor=#1d4ed8;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="300" y="530" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="a1" value="后台总览模块&#xa;查看全站统计 / 运行概览" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#4ade80;fontColor=#166534;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="580" y="400" width="240" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="用户管理模块&#xa;查询用户 / 启用禁用普通用户" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#4ade80;fontColor=#166534;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="840" y="400" width="240" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="文件管理模块&#xa;查询全站文件 / 删除文件" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#4ade80;fontColor=#166534;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="580" y="530" width="240" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="任务管理模块&#xa;查询任务 / 查看详情 / 重试任务" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#4ade80;fontColor=#166534;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="840" y="530" width="240" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" value="系统配置与运维模块&#xa;修改文件保留天数 / 手动清理过期文件" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#4ade80;fontColor=#166534;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="710" y="660" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s1" value="认证与权限支撑&#xa;JWT / Spring Security / 角色控制" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#f87171;fontColor=#991b1b;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="400" width="240" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="数据存储支撑&#xa;MySQL / Redis / Cloudflare R2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#f87171;fontColor=#991b1b;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="400" width="240" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="转换处理支撑&#xa;DocumentConvertRouter / ConvertHandler / OFDRW / PDFBox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#f87171;fontColor=#991b1b;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="530" width="240" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="任务调度支撑&#xa;异步执行 / 状态缓存 / 过期清理" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#f87171;fontColor=#991b1b;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1380" y="530" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#4f46e5;strokeWidth=2;" edge="1" parent="1" source="rootNode" target="userSide">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#4f46e5;strokeWidth=2;" edge="1" parent="1" source="rootNode" target="adminSide">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#4f46e5;strokeWidth=2;" edge="1" parent="1" source="rootNode" target="supportSide">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="eu1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#3b82f6;strokeWidth=2;" edge="1" parent="1" source="userSide" target="u1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eu2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#3b82f6;strokeWidth=2;" edge="1" parent="1" source="userSide" target="u2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eu3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#3b82f6;strokeWidth=2;" edge="1" parent="1" source="userSide" target="u3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eu4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#3b82f6;strokeWidth=2;" edge="1" parent="1" source="userSide" target="u4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ea1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=2;" edge="1" parent="1" source="adminSide" target="a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=2;" edge="1" parent="1" source="adminSide" target="a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=2;" edge="1" parent="1" source="adminSide" target="a3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=2;" edge="1" parent="1" source="adminSide" target="a4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="ea5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=2;" edge="1" parent="1" source="adminSide" target="a5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="es1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=2;" edge="1" parent="1" source="supportSide" target="s1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="es2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=2;" edge="1" parent="1" source="supportSide" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="es3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=2;" edge="1" parent="1" source="supportSide" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="es4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=2;" edge="1" parent="1" source="supportSide" target="s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,80 @@
+<mxfile host="app.diagrams.net" modified="2026-05-15T10:18:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="async-task-class-diagram" name="异步任务模块类图">
+    <mxGraphModel dx="1700" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="异步任务模块类图" style="text;html=1;strokeColor=none;fillColor=none;fontSize=24;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="620" y="20" width="420" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="说明：图中 RedisQueueService 对应项目实际类 ConvertTaskQueueService；线程池由 AsyncConfig 中配置的 ThreadPoolTaskExecutor 提供。" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#9a3412;fontSize=14;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="260" y="70" width="1180" height="42" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="executor" value="ConvertTaskExecutor|- convertTaskMapper&#xa;- fileInfoMapper&#xa;- convertTaskQueueService&#xa;- convertRecordService&#xa;- documentConvertService&#xa;- r2StorageService&#xa;+ execute(taskId)&#xa;+ convertWithTimeout(...)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#1e1b4b;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="180" width="320" height="250" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="queueService" value="RedisQueueService&#xa;(ConvertTaskQueueService)|+ enqueue(taskId)&#xa;+ markWaiting(taskId)&#xa;+ setStatus(taskId, status)&#xa;+ setProgress(taskId, progress)&#xa;+ getStatus(taskId)&#xa;+ getProgress(taskId)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#082f49;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="160" width="330" height="240" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="taskService" value="ConvertTaskService|+ submitTask(userId, dto)&#xa;+ listTasks(userId, dto)&#xa;+ retryTask(userId, taskId)&#xa;+ getTaskDetail(userId, taskId)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#3b82f6;fontColor=#1d4ed8;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="150" width="300" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="recordService" value="ConvertRecordService|+ createRecord(task, sourceFile)&#xa;+ listRecords(userId, dto)&#xa;+ deleteRecord(userId, recordId)&#xa;+ increaseDownloadCount(taskId)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#22c55e;fontColor=#14532d;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="450" width="300" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="threadPool" value="ThreadPoolTaskExecutor|+ execute(task)&#xa;+ submit(task)&#xa;+ setCorePoolSize(...)&#xa;+ setMaxPoolSize(...)" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="500" width="300" height="190" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="asyncConfig" value="AsyncConfig|+ convertExecutor(): ThreadPoolTaskExecutor" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;fontColor=#78350f;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="730" width="280" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="依赖" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="executor" target="queueService">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="依赖" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="executor" target="recordService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="520"/>
+              <mxPoint x="940" y="520"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e3" value="提交任务时写入等待态" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="taskService" target="queueService">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="任务完成后生成记录" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="executor" target="recordService">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" value="异步执行由线程池承载" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="executor" target="threadPool">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6" value="配置并提供 Bean" style="endArrow=block;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="asyncConfig" target="threadPool">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" value="提交任务后触发执行" style="endArrow=block;dashed=1;html=1;strokeColor=#4b5563;strokeWidth=2;fontSize=13;" edge="1" parent="1" source="taskService" target="executor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="250"/>
+              <mxPoint x="470" y="250"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

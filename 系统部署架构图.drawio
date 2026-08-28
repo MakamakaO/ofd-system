@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net" modified="2026-05-11T22:40:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="deployment-architecture" name="系统部署架构图">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="系统部署架构图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#172554;" vertex="1" parent="1">
+          <mxGeometry x="620" y="20" width="360" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="user" value="用户&#xa;Browser / Client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#6366f1;fontColor=#1e1b4b;fontSize=18;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="80" y="180" width="180" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="frontend" value="Vue 前端部署层&#xa;Vue 3 + Vite + Tailwind CSS&#xa;Vue Router + Pinia + Axios" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;fontColor=#082f49;fontSize=18;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="340" y="150" width="300" height="160" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backend" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#475569;strokeWidth=2;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="730" y="100" width="520" height="360" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendTitle" value="Spring Boot 后端部署层" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="760" y="120" width="300" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="backendStack" value="Spring Boot + Spring Security + JWT + MyBatis-Plus + Async Task" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="760" y="155" width="440" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="fileModule" value="文件模块&#xa;上传 / 下载 / 文件中心" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#60a5fa;fontColor=#1e3a8a;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="770" y="205" width="200" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="convertModule" value="转换模块&#xa;DocumentConvertRouter&#xa;ConvertHandler / OFDRW / PDFBox" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#818cf8;fontColor=#312e81;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="995" y="205" width="220" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="taskModule" value="任务模块&#xa;任务创建 / 队列 / 状态 / 重试" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#4ade80;fontColor=#14532d;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="770" y="325" width="200" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="userModule" value="用户模块&#xa;登录鉴权 / 个人中心 / 管理员后台" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontColor=#9a3412;fontSize=16;fontStyle=1;arcSize=16;" vertex="1" parent="1">
+          <mxGeometry x="995" y="325" width="220" height="95" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="mysql" value="MySQL&#xa;用户 / 文件 / 任务 / 记录 / 配置" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;fontColor=#78350f;fontSize=18;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="760" y="560" width="220" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="redis" value="Redis&#xa;任务队列 / 状态 / 进度缓存" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#ef4444;fontColor=#7f1d1d;fontSize=18;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="560" width="220" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="r2" value="Cloudflare R2 对象存储&#xa;源文件 / 结果文件" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#22c55e;fontColor=#14532d;fontSize=18;fontStyle=1;arcSize=18;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="560" width="240" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="HTTP / HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6366f1;strokeWidth=2;fontSize=14;fontColor=#4338ca;" edge="1" parent="1" source="user" target="frontend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="REST API / JWT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;fontSize=14;fontColor=#075985;" edge="1" parent="1" source="frontend" target="backend">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="业务数据持久化" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#f59e0b;strokeWidth=2;fontSize=14;fontColor=#92400e;" edge="1" parent="1" source="backend" target="mysql">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="队列 / 状态 / 进度缓存" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ef4444;strokeWidth=2;fontSize=14;fontColor=#991b1b;" edge="1" parent="1" source="backend" target="redis">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" value="文件上传 / 下载 / 结果保存" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#22c55e;strokeWidth=2;fontSize=14;fontColor=#166534;" edge="1" parent="1" source="backend" target="r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

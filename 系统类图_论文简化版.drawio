@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net" modified="2026-05-21T17:10:00.000Z" agent="Codex" version="26.0.9">
+  <diagram id="simple-class-diagram" name="系统类图_论文简化版">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="系统类图" style="text;html=1;strokeColor=none;fillColor=none;fontSize=26;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="680" y="20" width="240" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="user" value="用户&#xa;&#xa;id&#xa;username&#xa;password&#xa;nickname&#xa;email&#xa;phone&#xa;role&#xa;status&#xa;&#xa;+register()&#xa;+login()&#xa;+update()&#xa;+list()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="650" y="360" width="220" height="260" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="file" value="文件信息&#xa;&#xa;id&#xa;userId&#xa;originalName&#xa;storedName&#xa;fileExt&#xa;fileCategory&#xa;fileSize&#xa;uploadTime&#xa;expireTime&#xa;&#xa;+upload()&#xa;+download()&#xa;+delete()&#xa;+list()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="180" y="180" width="240" height="300" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="task" value="转换任务&#xa;&#xa;id&#xa;taskNo&#xa;userId&#xa;sourceFileId&#xa;resultFileId&#xa;sourceFormat&#xa;targetFormat&#xa;status&#xa;progress&#xa;submitTime&#xa;&#xa;+submit()&#xa;+retry()&#xa;+detail()&#xa;+list()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="170" width="250" height="320" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="record" value="转换记录&#xa;&#xa;id&#xa;userId&#xa;taskId&#xa;sourceName&#xa;sourceFormat&#xa;targetFormat&#xa;convertStatus&#xa;downloadCount&#xa;createTime&#xa;&#xa;+add()&#xa;+delete()&#xa;+list()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="610" width="250" height="280" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="config" value="系统配置&#xa;&#xa;id&#xa;configKey&#xa;configValue&#xa;remark&#xa;updateTime&#xa;&#xa;+get()&#xa;+update()&#xa;+list()" style="shape=umlClass;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#222222;fontSize=15;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="210" y="650" width="220" height="220" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="上传" style="endArrow=block;html=1;strokeColor=#222222;strokeWidth=2;fontSize=14;" edge="1" parent="1" source="user" target="file">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="提交" style="endArrow=block;html=1;strokeColor=#222222;strokeWidth=2;fontSize=14;" edge="1" parent="1" source="user" target="task">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="查询" style="endArrow=block;html=1;strokeColor=#222222;strokeWidth=2;fontSize=14;" edge="1" parent="1" source="user" target="record">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="使用源文件" style="endArrow=block;html=1;strokeColor=#222222;strokeWidth=2;fontSize=14;" edge="1" parent="1" source="task" target="file">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="940" y="280"/>
+              <mxPoint x="470" y="280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e5" value="生成" style="endArrow=block;html=1;strokeColor=#222222;strokeWidth=2;fontSize=14;" edge="1" parent="1" source="task" target="record">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6" value="维护" style="endArrow=block;html=1;strokeColor=#222222;strokeWidth=2;fontSize=14;" edge="1" parent="1" source="user" target="config">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="760"/>
+              <mxPoint x="460" y="760"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
